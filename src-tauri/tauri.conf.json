@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zhero Studio 2.5D",
+  "version": "0.1.0",
+  "identifier": "com.zherostudio.rig25d",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Zhero Studio 2.5D",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "resizable": true,
+        "transparent": true,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVDOUEwMkRBMEQ2MTM4REEKUldUYU9HRU4yZ0thN0ZITklBWG04MGdGS1JoVGkrTmZBcjdRN0V6WjFQQ0h1alJ0NjdrM3NCUjQK",
+      "endpoints": [
+        "https://github.com/Oscarpadilla21/zhero-studio/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}

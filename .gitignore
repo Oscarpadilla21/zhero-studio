@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+auth-worker/node_modules/
+auth-worker/.wrangler/
+.env
+.env.local
+.env.admin
+*.log
+data/
+raven_backup_*/
+*.orig.png

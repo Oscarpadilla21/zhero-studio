@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for Zhero Studio 2.5D",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-decorations",
+    "core:window:allow-set-always-on-top",
+    "dialog:default",
+    "fs:default",
+    "process:default",
+    "updater:default"
+  ]
+}

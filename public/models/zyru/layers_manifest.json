@@ -1,0 +1,922 @@
+{
+  "character": "Zyru",
+  "style": "japanese_anime_vtuber",
+  "generator": "gemini-nano-banana-3",
+  "canvas": {
+    "width": 1530,
+    "height": 2720,
+    "background": "transparent"
+  },
+  "pivots": {
+    "neck_pivot": {
+      "x": 764,
+      "y": 538
+    },
+    "head_center": {
+      "x": 764,
+      "y": 317
+    },
+    "eyes_center": {
+      "x": 761,
+      "y": 365
+    },
+    "mouth_center": {
+      "x": 757,
+      "y": 468
+    }
+  },
+  "base_illustration": "00_base.png",
+  "layers": [
+    {
+      "z": 1,
+      "id": "back_hair",
+      "file": "layers/01_back_hair.png",
+      "group": "head_back",
+      "physics": "hair_sway",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 2,
+      "id": "body_torso",
+      "file": "variants/top_red.png",
+      "group": "body",
+      "physics": "breathing",
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      }
+    },
+    {
+      "z": 2.4,
+      "id": "bottom_wear",
+      "file": "variants/bottom_skirt_black.png",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      },
+      "group": "body",
+      "physics": "breathing",
+      "visible": true
+    },
+    {
+      "z": 3,
+      "id": "head_base",
+      "file": "layers/03_head_base.png",
+      "group": "head",
+      "physics": "head_tilt",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 4,
+      "id": "eyes_sclera",
+      "file": "layers/07a_eyes_sclera.png",
+      "group": "face_eyes",
+      "state": "sclera",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 4.3,
+      "id": "eyes_irises",
+      "file": "layers/07b_eyes_irises.png",
+      "group": "face_eyes",
+      "state": "iris",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 4.6,
+      "id": "eyes_lashes",
+      "file": "layers/07c_eyes_lashes.png",
+      "group": "face_eyes",
+      "state": "lashes",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 5,
+      "id": "eyes_closed",
+      "file": "layers/08_eyes_closed.png",
+      "group": "face_eyes",
+      "state": "closed",
+      "visible": false,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 5,
+      "id": "eyes_happy",
+      "file": "layers/12_eyes_happy.png",
+      "group": "face_eyes",
+      "state": "happy",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 6,
+      "id": "mouth_closed",
+      "file": "layers/09_mouth_closed.png",
+      "group": "face_mouth",
+      "state": "closed",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 7,
+      "id": "mouth_open_a",
+      "file": "layers/10_mouth_open_a.png",
+      "group": "face_mouth",
+      "state": "open_a",
+      "visible": false,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 8,
+      "id": "mouth_open_o",
+      "file": "layers/11_mouth_open_o.png",
+      "group": "face_mouth",
+      "state": "open_o",
+      "visible": false,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 8,
+      "id": "mouth_happy",
+      "file": "layers/13_mouth_happy.png",
+      "group": "face_mouth",
+      "state": "happy",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 9,
+      "id": "eyebrows",
+      "file": "layers/06_eyebrows.png",
+      "group": "face_brows",
+      "physics": "brow_lift",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 10,
+      "id": "front_hair",
+      "file": "layers/04_front_hair.png",
+      "group": "head_front",
+      "physics": "hair_sway",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    },
+    {
+      "z": 11,
+      "id": "accessory",
+      "file": "variants/acc_none.png",
+      "group": "hat",
+      "visible": true,
+      "bounds": {
+        "x": 488,
+        "y": 54,
+        "width": 519,
+        "height": 923
+      }
+    }
+  ],
+  "asset_variants": {
+    "eyes": [
+      {
+        "id": "purple",
+        "label": "Morado Original",
+        "swatch": "#a855f7",
+        "overrides": {
+          "eyes_irises": "layers/07b_eyes_irises.png"
+        }
+      },
+      {
+        "id": "cyan",
+        "label": "Cian Ne\u00f3n",
+        "swatch": "#06b6d4",
+        "overrides": {
+          "eyes_irises": "variants/iris_cyan.png"
+        }
+      },
+      {
+        "id": "amber",
+        "label": "\u00c1mbar Dorado",
+        "swatch": "#f59e0b",
+        "overrides": {
+          "eyes_irises": "variants/iris_amber.png"
+        }
+      },
+      {
+        "id": "emerald",
+        "label": "Esmeralda",
+        "swatch": "#10b981",
+        "overrides": {
+          "eyes_irises": "variants/iris_emerald.png"
+        }
+      },
+      {
+        "id": "crimson",
+        "label": "Rub\u00ed Carmes\u00ed",
+        "swatch": "#f43f5e",
+        "overrides": {
+          "eyes_irises": "variants/iris_crimson.png"
+        }
+      }
+    ],
+    "outfit": [
+      {
+        "id": "top_red",
+        "label": "Top Rojo",
+        "swatch": "#ef4444",
+        "overrides": {
+          "body_torso": "variants/top_red.png"
+        }
+      },
+      {
+        "id": "top_cyber",
+        "label": "Chaqueta Cyber",
+        "swatch": "#27272a",
+        "overrides": {
+          "body_torso": "variants/top_cyber.png"
+        }
+      },
+      {
+        "id": "top_sweater",
+        "label": "Su\u00e9ter Cozy",
+        "swatch": "#f5f0e6",
+        "overrides": {
+          "body_torso": "variants/top_sweater.png"
+        }
+      },
+      {
+        "id": "top_pajama",
+        "label": "Camisa Pijama",
+        "swatch": "#fbcfe8",
+        "overrides": {
+          "body_torso": "variants/top_pajama.png"
+        }
+      }
+    ],
+    "hair": [
+      {
+        "id": "bob_white",
+        "label": "Bob Blanco",
+        "swatch": "#eef2ff",
+        "overrides": {
+          "back_hair": "layers/01_back_hair.png",
+          "front_hair": "layers/04_front_hair.png"
+        }
+      },
+      {
+        "id": "bangs_white",
+        "label": "Flequillo Blanco",
+        "swatch": "#e0e7ff",
+        "overrides": {
+          "back_hair": "layers/01_back_hair.png",
+          "front_hair": "variants/hair_bangs_white_front.png"
+        }
+      },
+      {
+        "id": "long_white",
+        "label": "Largo Blanco",
+        "swatch": "#f8fafc",
+        "overrides": {
+          "back_hair": "variants/hair_long_white_back.png",
+          "front_hair": "variants/hair_long_white_front.png"
+        }
+      },
+      {
+        "id": "long_bangs_white",
+        "label": "Largo + Flequillo Blanco",
+        "swatch": "#f1f5f9",
+        "overrides": {
+          "back_hair": "variants/hair_long_white_back.png",
+          "front_hair": "variants/hair_bangs_white_front.png"
+        }
+      },
+      {
+        "id": "bob_black",
+        "label": "Bob Negro",
+        "swatch": "#1e293b",
+        "overrides": {
+          "back_hair": "variants/hair_black_back.png",
+          "front_hair": "variants/hair_black_front.png"
+        }
+      },
+      {
+        "id": "bangs_black",
+        "label": "Flequillo Negro",
+        "swatch": "#0f172a",
+        "overrides": {
+          "back_hair": "variants/hair_black_back.png",
+          "front_hair": "variants/hair_bangs_black_front.png"
+        }
+      },
+      {
+        "id": "long_black",
+        "label": "Largo Negro",
+        "swatch": "#18181b",
+        "overrides": {
+          "back_hair": "variants/hair_long_black_back.png",
+          "front_hair": "variants/hair_long_black_front.png"
+        }
+      },
+      {
+        "id": "long_bangs_black",
+        "label": "Largo + Flequillo Negro",
+        "swatch": "#09090b",
+        "overrides": {
+          "back_hair": "variants/hair_long_black_back.png",
+          "front_hair": "variants/hair_bangs_black_front.png"
+        }
+      },
+      {
+        "id": "bob_pink",
+        "label": "Bob Rosa",
+        "swatch": "#f472b6",
+        "overrides": {
+          "back_hair": "variants/hair_pink_back.png",
+          "front_hair": "variants/hair_pink_front.png"
+        }
+      },
+      {
+        "id": "bangs_pink",
+        "label": "Flequillo Rosa",
+        "swatch": "#ec4899",
+        "overrides": {
+          "back_hair": "variants/hair_pink_back.png",
+          "front_hair": "variants/hair_bangs_pink_front.png"
+        }
+      },
+      {
+        "id": "long_pink",
+        "label": "Largo Rosa",
+        "swatch": "#f9a8d4",
+        "overrides": {
+          "back_hair": "variants/hair_long_pink_back.png",
+          "front_hair": "variants/hair_long_pink_front.png"
+        }
+      },
+      {
+        "id": "long_bangs_pink",
+        "label": "Largo + Flequillo Rosa",
+        "swatch": "#db2777",
+        "overrides": {
+          "back_hair": "variants/hair_long_pink_back.png",
+          "front_hair": "variants/hair_bangs_pink_front.png"
+        }
+      },
+      {
+        "id": "bob_blonde",
+        "label": "Bob Dorado Met\u00e1lico",
+        "swatch": "#fbbf24",
+        "overrides": {
+          "back_hair": "variants/hair_blonde_back.png",
+          "front_hair": "variants/hair_blonde_front.png"
+        }
+      },
+      {
+        "id": "bangs_blonde",
+        "label": "Flequillo Dorado",
+        "swatch": "#f59e0b",
+        "overrides": {
+          "back_hair": "variants/hair_blonde_back.png",
+          "front_hair": "variants/hair_bangs_blonde_front.png"
+        }
+      },
+      {
+        "id": "long_blonde",
+        "label": "Largo Dorado",
+        "swatch": "#fcd34d",
+        "overrides": {
+          "back_hair": "variants/hair_long_blonde_back.png",
+          "front_hair": "variants/hair_long_blonde_front.png"
+        }
+      },
+      {
+        "id": "bob_lavender",
+        "label": "Bob Lavanda",
+        "swatch": "#a78bfa",
+        "overrides": {
+          "back_hair": "variants/hair_lavender_back.png",
+          "front_hair": "variants/hair_lavender_front.png"
+        }
+      },
+      {
+        "id": "bangs_lavender",
+        "label": "Flequillo Lavanda",
+        "swatch": "#8b5cf6",
+        "overrides": {
+          "back_hair": "variants/hair_lavender_back.png",
+          "front_hair": "variants/hair_bangs_lavender_front.png"
+        }
+      },
+      {
+        "id": "long_lavender",
+        "label": "Largo Lavanda",
+        "swatch": "#c4b5fd",
+        "overrides": {
+          "back_hair": "variants/hair_long_lavender_back.png",
+          "front_hair": "variants/hair_long_lavender_front.png"
+        }
+      },
+      {
+        "id": "bob_cyan",
+        "label": "Bob Cian Ne\u00f3n",
+        "swatch": "#22d3ee",
+        "overrides": {
+          "back_hair": "variants/hair_cyan_back.png",
+          "front_hair": "variants/hair_cyan_front.png"
+        }
+      },
+      {
+        "id": "long_cyan",
+        "label": "Largo Cian Ne\u00f3n",
+        "swatch": "#06b6d4",
+        "overrides": {
+          "back_hair": "variants/hair_long_cyan_back.png",
+          "front_hair": "variants/hair_long_cyan_front.png"
+        }
+      },
+      {
+        "id": "bob_crimson",
+        "label": "Bob Carmes\u00ed",
+        "swatch": "#dc2626",
+        "overrides": {
+          "back_hair": "variants/hair_crimson_back.png",
+          "front_hair": "variants/hair_crimson_front.png"
+        }
+      },
+      {
+        "id": "long_crimson",
+        "label": "Largo Carmes\u00ed",
+        "swatch": "#b91c1c",
+        "overrides": {
+          "back_hair": "variants/hair_long_crimson_back.png",
+          "front_hair": "variants/hair_long_crimson_front.png"
+        }
+      },
+      {
+        "id": "ombre_cyber",
+        "label": "Ombr\u00e9 Cyber (Blanco\u2192Rosa)",
+        "swatch": "#f472b6",
+        "overrides": {
+          "back_hair": "variants/hair_ombre_cyber_back.png",
+          "front_hair": "variants/hair_ombre_cyber_front.png"
+        }
+      },
+      {
+        "id": "ombre_galaxy",
+        "label": "Ombr\u00e9 Galaxia (Negro\u2192Morado)",
+        "swatch": "#7c3aed",
+        "overrides": {
+          "back_hair": "variants/hair_ombre_galaxy_back.png",
+          "front_hair": "variants/hair_ombre_galaxy_front.png"
+        }
+      },
+      {
+        "id": "ombre_sunset",
+        "label": "Ombr\u00e9 Sunset (Oro\u2192Rojo)",
+        "swatch": "#ef4444",
+        "overrides": {
+          "back_hair": "variants/hair_ombre_sunset_back.png",
+          "front_hair": "variants/hair_ombre_sunset_front.png"
+        }
+      },
+      {
+        "id": "twintails_white",
+        "label": "Twintails Blanco",
+        "swatch": "#f8fafc",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_white_back.png",
+          "front_hair": "layers/04_front_hair.png"
+        }
+      },
+      {
+        "id": "twintails_bangs_white",
+        "label": "Twintails + Flequillo",
+        "swatch": "#e0e7ff",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_white_back.png",
+          "front_hair": "variants/hair_bangs_white_front.png"
+        }
+      },
+      {
+        "id": "twintails_black",
+        "label": "Twintails Negro",
+        "swatch": "#18181b",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_black_back.png",
+          "front_hair": "variants/hair_black_front.png"
+        }
+      },
+      {
+        "id": "twintails_pink",
+        "label": "Twintails Rosa",
+        "swatch": "#f472b6",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_pink_back.png",
+          "front_hair": "variants/hair_bangs_pink_front.png"
+        }
+      },
+      {
+        "id": "twintails_blonde",
+        "label": "Twintails Dorado",
+        "swatch": "#fbbf24",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_blonde_back.png",
+          "front_hair": "variants/hair_blonde_front.png"
+        }
+      },
+      {
+        "id": "twintails_lavender",
+        "label": "Twintails Lavanda",
+        "swatch": "#a78bfa",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_lavender_back.png",
+          "front_hair": "variants/hair_bangs_lavender_front.png"
+        }
+      },
+      {
+        "id": "twintails_ombre_cyber",
+        "label": "Twintails Ombr\u00e9 Cyber",
+        "swatch": "#ec4899",
+        "overrides": {
+          "back_hair": "variants/hair_twintails_ombre_cyber_back.png",
+          "front_hair": "variants/hair_ombre_cyber_front.png"
+        }
+      },
+      {
+        "id": "curly_white",
+        "label": "Rizado Blanco",
+        "swatch": "#f1f5f9",
+        "overrides": {
+          "back_hair": "variants/hair_curly_white_back.png",
+          "front_hair": "layers/04_front_hair.png"
+        }
+      },
+      {
+        "id": "curly_bangs_white",
+        "label": "Rizado + Flequillo",
+        "swatch": "#e2e8f0",
+        "overrides": {
+          "back_hair": "variants/hair_curly_white_back.png",
+          "front_hair": "variants/hair_bangs_white_front.png"
+        }
+      },
+      {
+        "id": "curly_black",
+        "label": "Rizado Negro",
+        "swatch": "#0f172a",
+        "overrides": {
+          "back_hair": "variants/hair_curly_black_back.png",
+          "front_hair": "variants/hair_black_front.png"
+        }
+      },
+      {
+        "id": "curly_pink",
+        "label": "Rizado Rosa",
+        "swatch": "#f9a8d4",
+        "overrides": {
+          "back_hair": "variants/hair_curly_pink_back.png",
+          "front_hair": "variants/hair_pink_front.png"
+        }
+      },
+      {
+        "id": "curly_blonde",
+        "label": "Rizado Dorado",
+        "swatch": "#fcd34d",
+        "overrides": {
+          "back_hair": "variants/hair_curly_blonde_back.png",
+          "front_hair": "variants/hair_blonde_front.png"
+        }
+      },
+      {
+        "id": "curly_lavender",
+        "label": "Rizado Lavanda",
+        "swatch": "#c4b5fd",
+        "overrides": {
+          "back_hair": "variants/hair_curly_lavender_back.png",
+          "front_hair": "variants/hair_lavender_front.png"
+        }
+      },
+      {
+        "id": "curly_ombre_galaxy",
+        "label": "Rizado Ombr\u00e9 Galaxia",
+        "swatch": "#7c3aed",
+        "overrides": {
+          "back_hair": "variants/hair_curly_ombre_galaxy_back.png",
+          "front_hair": "variants/hair_ombre_galaxy_front.png"
+        }
+      },
+      {
+        "id": "buns_white",
+        "label": "Mo\u00f1os Dobles Blanco",
+        "swatch": "#eef2ff",
+        "overrides": {
+          "back_hair": "variants/hair_buns_white_back.png",
+          "front_hair": "variants/hair_bangs_white_front.png"
+        }
+      },
+      {
+        "id": "buns_black",
+        "label": "Mo\u00f1os Dobles Negro",
+        "swatch": "#1e293b",
+        "overrides": {
+          "back_hair": "variants/hair_buns_black_back.png",
+          "front_hair": "variants/hair_bangs_black_front.png"
+        }
+      },
+      {
+        "id": "buns_pink",
+        "label": "Mo\u00f1os Dobles Rosa",
+        "swatch": "#f472b6",
+        "overrides": {
+          "back_hair": "variants/hair_buns_pink_back.png",
+          "front_hair": "variants/hair_bangs_pink_front.png"
+        }
+      },
+      {
+        "id": "buns_lavender",
+        "label": "Mo\u00f1os Dobles Lavanda",
+        "swatch": "#a78bfa",
+        "overrides": {
+          "back_hair": "variants/hair_buns_lavender_back.png",
+          "front_hair": "variants/hair_bangs_lavender_front.png"
+        }
+      },
+      {
+        "id": "ponytail_white",
+        "label": "Cola Alta Blanco",
+        "swatch": "#f8fafc",
+        "overrides": {
+          "back_hair": "variants/hair_ponytail_white_back.png",
+          "front_hair": "layers/04_front_hair.png"
+        }
+      },
+      {
+        "id": "ponytail_black",
+        "label": "Cola Alta Negro",
+        "swatch": "#18181b",
+        "overrides": {
+          "back_hair": "variants/hair_ponytail_black_back.png",
+          "front_hair": "variants/hair_black_front.png"
+        }
+      },
+      {
+        "id": "ponytail_pink",
+        "label": "Cola Alta Rosa",
+        "swatch": "#ec4899",
+        "overrides": {
+          "back_hair": "variants/hair_ponytail_pink_back.png",
+          "front_hair": "variants/hair_pink_front.png"
+        }
+      },
+      {
+        "id": "ponytail_blonde",
+        "label": "Cola Alta Dorado",
+        "swatch": "#f59e0b",
+        "overrides": {
+          "back_hair": "variants/hair_ponytail_blonde_back.png",
+          "front_hair": "variants/hair_blonde_front.png"
+        }
+      }
+    ],
+    "accessory": [
+      {
+        "id": "none",
+        "label": "Sin accesorio",
+        "swatch": "#3f3f46",
+        "overrides": {
+          "accessory": "variants/acc_none.png"
+        }
+      },
+      {
+        "id": "glasses",
+        "label": "Gafas Redondas",
+        "swatch": "#e4e4e7",
+        "overrides": {
+          "accessory": "variants/acc_glasses.png"
+        }
+      },
+      {
+        "id": "headphones",
+        "label": "Aud\u00edfonos Gamer",
+        "swatch": "#ef4444",
+        "overrides": {
+          "accessory": "variants/acc_headphones.png"
+        }
+      },
+      {
+        "id": "cat_ears_white",
+        "label": "Orejas Blanco",
+        "swatch": "#f8fafc",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears.png"
+        }
+      },
+      {
+        "id": "cat_ears_black",
+        "label": "Orejas Negro",
+        "swatch": "#18181b",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_black.png"
+        }
+      },
+      {
+        "id": "cat_ears_gold",
+        "label": "Orejas Dorado",
+        "swatch": "#eab308",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_gold.png"
+        }
+      },
+      {
+        "id": "cat_ears_pink",
+        "label": "Orejas Rosa",
+        "swatch": "#f472b6",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_pink.png"
+        }
+      }
+    ],
+    "brows": [
+      {
+        "id": "red",
+        "label": "Rojo Original",
+        "swatch": "#ef4444",
+        "overrides": {
+          "eyebrows": "layers/06_eyebrows.png",
+          "eyes_lashes": "layers/07c_eyes_lashes.png",
+          "eyes_closed": "layers/08_eyes_closed.png",
+          "eyes_happy": "layers/12_eyes_happy.png"
+        }
+      },
+      {
+        "id": "black",
+        "label": "Negro Oscuro",
+        "swatch": "#18181b",
+        "overrides": {
+          "eyebrows": "variants/eyebrows_black.png",
+          "eyes_lashes": "variants/eyes_lashes_black.png",
+          "eyes_closed": "variants/eyes_closed_black.png",
+          "eyes_happy": "variants/eyes_happy_black.png"
+        }
+      },
+      {
+        "id": "pink",
+        "label": "Rosa Pastel",
+        "swatch": "#f472b6",
+        "overrides": {
+          "eyebrows": "variants/eyebrows_pink.png",
+          "eyes_lashes": "variants/eyes_lashes_pink.png",
+          "eyes_closed": "variants/eyes_closed_pink.png",
+          "eyes_happy": "variants/eyes_happy_pink.png"
+        }
+      },
+      {
+        "id": "blonde",
+        "label": "Dorado Met\u00e1lico",
+        "swatch": "#d97706",
+        "overrides": {
+          "eyebrows": "variants/eyebrows_blonde.png",
+          "eyes_lashes": "variants/eyes_lashes_blonde.png",
+          "eyes_closed": "variants/eyes_closed_blonde.png",
+          "eyes_happy": "variants/eyes_happy_blonde.png"
+        }
+      },
+      {
+        "id": "silver",
+        "label": "Plata Lavanda",
+        "swatch": "#a5b4fc",
+        "overrides": {
+          "eyebrows": "variants/eyebrows_silver.png",
+          "eyes_lashes": "variants/eyes_lashes_silver.png",
+          "eyes_closed": "variants/eyes_closed_silver.png",
+          "eyes_happy": "variants/eyes_happy_silver.png"
+        }
+      }
+    ],
+    "bottom": [
+      {
+        "id": "skirt_black",
+        "label": "Falda Negra",
+        "swatch": "#18181b",
+        "overrides": {
+          "bottom_wear": "variants/bottom_skirt_black.png"
+        }
+      },
+      {
+        "id": "skirt_cyber",
+        "label": "Falda Cyber",
+        "swatch": "#991b1b",
+        "overrides": {
+          "bottom_wear": "variants/bottom_skirt_cyber.png"
+        }
+      },
+      {
+        "id": "skirt_lavender",
+        "label": "Falda Lavanda",
+        "swatch": "#a78bfa",
+        "overrides": {
+          "bottom_wear": "variants/bottom_skirt_lavender.png"
+        }
+      },
+      {
+        "id": "shorts_denim",
+        "label": "Shorts Denim",
+        "swatch": "#60a5fa",
+        "overrides": {
+          "bottom_wear": "variants/bottom_shorts_denim.png"
+        }
+      },
+      {
+        "id": "jeans",
+        "label": "Jeans Ajustados",
+        "swatch": "#1e3a8a",
+        "overrides": {
+          "bottom_wear": "variants/bottom_jeans.png"
+        }
+      },
+      {
+        "id": "pajama_pants",
+        "label": "Pantal\u00f3n Pijama",
+        "swatch": "#f9a8d4",
+        "overrides": {
+          "bottom_wear": "variants/bottom_pajama.png"
+        }
+      }
+    ]
+  }
+}

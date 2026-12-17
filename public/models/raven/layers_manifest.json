@@ -1,0 +1,335 @@
+{
+  "character": "Raven · Mago Arcano Full Body",
+  "style": "japanese_anime_vtuber_wizard",
+  "generator": "gemini-neon-4 + gemini-nano-banana-3",
+  "canvas": {
+    "width": 1530,
+    "height": 2720,
+    "background": "transparent"
+  },
+  "pivots": {
+    "neck_pivot": {
+      "x": 763,
+      "y": 545
+    },
+    "head_center": {
+      "x": 763,
+      "y": 456
+    },
+    "eyes_center": {
+      "x": 758,
+      "y": 442
+    },
+    "mouth_center": {
+      "x": 764,
+      "y": 525
+    },
+    "left_shoulder_pivot": {
+      "x": 535,
+      "y": 707
+    },
+    "right_shoulder_pivot": {
+      "x": 1052,
+      "y": 774
+    }
+  },
+  "base_illustration": "00_base.png",
+  "layers": [
+    {
+      "z": 0.5,
+      "id": "hat_back",
+      "file": "layers/00b_hat_back.png",
+      "group": "hat_back",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 1,
+      "id": "back_hair",
+      "file": "layers/01_back_hair.png",
+      "group": "head_back",
+      "physics": "hair_sway",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 2.0,
+      "id": "body_torso",
+      "file": "layers/02_body_torso.png",
+      "group": "body",
+      "physics": "breathing",
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      }
+    },
+    {
+      "z": 2.1,
+      "id": "arm_left",
+      "file": "layers/02b_arm_left.png",
+      "group": "body",
+      "physics": "arm_sway",
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      }
+    },
+    {
+      "z": 2.16,
+      "id": "arm_right",
+      "file": "variants/staff_none.png",
+      "group": "body",
+      "physics": "arm_sway",
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      }
+    },
+    {
+      "z": 3,
+      "id": "head_base",
+      "file": "layers/03_head_base.png",
+      "group": "head",
+      "physics": "head_tilt",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 4,
+      "id": "eyes_open",
+      "file": "layers/04_eyes_open.png",
+      "group": "face_eyes",
+      "state": "open",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 5,
+      "id": "eyes_closed",
+      "file": "layers/05_eyes_closed.png",
+      "group": "face_eyes",
+      "state": "closed",
+      "visible": false,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 6,
+      "id": "mouth_closed",
+      "file": "layers/06_mouth_closed.png",
+      "group": "face_mouth",
+      "state": "closed",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 7,
+      "id": "mouth_open_a",
+      "file": "layers/07_mouth_open_a.png",
+      "group": "face_mouth",
+      "state": "open_a",
+      "visible": false,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 8,
+      "id": "mouth_open_o",
+      "file": "layers/08_mouth_open_o.png",
+      "group": "face_mouth",
+      "state": "open_o",
+      "visible": false,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 9,
+      "id": "eyebrows",
+      "file": "layers/09_eyebrows.png",
+      "group": "face_brows",
+      "physics": "brow_lift",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 10,
+      "id": "front_hair",
+      "file": "layers/10_front_hair.png",
+      "group": "head_front",
+      "physics": "hair_sway",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 11,
+      "id": "accessory",
+      "file": "layers/11_accessory.png",
+      "group": "hat",
+      "visible": true,
+      "bounds": {
+        "x": 353,
+        "y": 80,
+        "width": 824,
+        "height": 640
+      }
+    },
+    {
+      "z": 12,
+      "id": "staff_prop",
+      "file": "layers/12_staff_prop.png",
+      "group": "staff",
+      "physics": "staff_sway",
+      "visible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1530,
+        "height": 2720
+      }
+    }
+  ],
+  "asset_variants": {
+    "hair": [
+      {
+        "id": "raven_lunar_default",
+        "label": "Negro Lunar (Mecha Blanca + Puntas Violetas)",
+        "swatch": "#7c3aed",
+        "theme": "gothic",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "back_hair": "layers/01_back_hair.png",
+          "front_hair": "layers/10_front_hair.png",
+          "eyebrows": "layers/09_eyebrows.png"
+        }
+      }
+    ],
+    "eyes": [
+      {
+        "id": "violet_arcane",
+        "label": "Violeta Arcano (Original)",
+        "swatch": "#a855f7",
+        "theme": "fantasy",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "eyes_open": "layers/04_eyes_open.png"
+        }
+      }
+    ],
+    "outfit": [
+      {
+        "id": "constellation_coat",
+        "label": "Abrigo Constelación Lunar",
+        "swatch": "#4c1d95",
+        "theme": "gothic",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "body_torso": "layers/02_body_torso.png"
+        }
+      }
+    ],
+    "accessory": [
+      {
+        "id": "hat_lunar_witch",
+        "label": "Sombrero Lunar con Cristal",
+        "swatch": "#6d28d9",
+        "theme": "fantasy",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "accessory": "layers/11_accessory.png",
+          "hat_back": "layers/00b_hat_back.png"
+        }
+      },
+      {
+        "id": "hat_none",
+        "label": "Sin Sombrero",
+        "swatch": "#334155",
+        "theme": "classic",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "accessory": "variants/acc_none.png",
+          "hat_back": "variants/acc_none.png"
+        }
+      }
+    ],
+    "staff": [
+      {
+        "id": "staff_raven_violet",
+        "label": "Bastón Lunar Cuervo (Cristal Violeta)",
+        "swatch": "#7c3aed",
+        "theme": "fantasy",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "staff_prop": "layers/12_staff_prop.png",
+          "arm_right": "variants/staff_none.png"
+        }
+      },
+      {
+        "id": "staff_none",
+        "label": "Sin Bastón",
+        "swatch": "#334155",
+        "theme": "classic",
+        "pack": "Raven Full Body",
+        "overrides": {
+          "staff_prop": "variants/staff_none.png",
+          "arm_right": "layers/02c_arm_right.png"
+        }
+      }
+    ]
+  }
+}

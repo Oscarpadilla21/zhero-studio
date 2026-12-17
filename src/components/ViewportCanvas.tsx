@@ -1,0 +1,422 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Eye, Grid3X3, Maximize2, Minimize2, Rotate3d, RotateCcw, User } from "lucide-react";
+import { BackgroundMode, CameraViewPreset, EditorOverlayMode, RigProject } from "../types/rig";
+import { RigEngine } from "../engine/RigEngine";
+import { WebGLRigRenderer } from "../engine/WebGLRenderer";
+import { LipSyncAnalyzer } from "../engine/LipSync";
+
+interface ViewportCanvasProps {
+  project: RigProject;
+  engine: RigEngine;
+  lipSync: LipSyncAnalyzer;
+  lipSyncEnabled: boolean;
+  lipSensitivity: number;
+  mouthScale: number;
+  trackingEnabled: boolean;
+  bgMode: BackgroundMode;
+  overlayMode: EditorOverlayMode;
+  selectedLayerId: string | null;
+  cameraView: CameraViewPreset;
+  modelYawDeg: number;
+  obsCleanMode: boolean;
+  onToggleObsClean: () => void;
+  onOverlayChange: (mode: EditorOverlayMode) => void;
+  onChangeCameraView: (view: CameraViewPreset) => void;
+  onChangeModelYaw: (deg: number) => void;
+  onMicLevel?: (vol: number) => void;
+}
+
+export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
+  project,
+  engine,
+  lipSync,
+  lipSyncEnabled,
+  lipSensitivity,
+  mouthScale,
+  trackingEnabled,
+  bgMode,
+  overlayMode,
+  selectedLayerId,
+  cameraView,
+  modelYawDeg,
+  obsCleanMode,
+  onToggleObsClean,
+  onOverlayChange,
+  onChangeCameraView,
+  onChangeModelYaw,
+  onMicLevel,
+}) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const rendererRef = useRef<WebGLRigRenderer | null>(null);
+  const pointerRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const dragRef = useRef({ dragging: false, lastX: 0, lastY: 0 });
+  const camTargetRef = useRef<{ active: boolean; zoom: number; panX: number; panY: number }>({
+    active: false,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+  });
+  const [fps, setFps] = useState(60);
+  const [webglError, setWebglError] = useState<string | null>(null);
+
+  // Keep latest props accessible inside rAF without recreating WebGL context
+  const latestProps = useRef({
+    project,
+    lipSyncEnabled,
+    lipSensitivity,
+    mouthScale,
+    trackingEnabled,
+    bgMode,
+    overlayMode,
+    selectedLayerId,
+    modelYawDeg,
+    onMicLevel,
+  });
+  latestProps.current = {
+    project,
+    lipSyncEnabled,
+    lipSensitivity,
+    mouthScale,
+    trackingEnabled,
+    bgMode,
+    overlayMode,
+    selectedLayerId,
+    modelYawDeg,
+    onMicLevel,
+  };
+
+  // Trigger smooth camera transition whenever cameraView or project canvas changes
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const vh = canvas.height || 800;
+    const isFullBody = project.canvas.height > 2000;
+
+    if (cameraView === "closeup") {
+      camTargetRef.current = {
+        active: true,
+        zoom: isFullBody ? 3.5 : 1.7,
+        panX: 0,
+        panY: isFullBody ? vh * 1.16 : vh * 0.30,
+      };
+    } else if (cameraView === "half_body") {
+      camTargetRef.current = {
+        active: true,
+        zoom: isFullBody ? 2.15 : 1.0,
+        panX: 0,
+        panY: isFullBody ? vh * 0.56 : 0,
+      };
+    } else {
+      camTargetRef.current = {
+        active: true,
+        zoom: 1.0,
+        panX: 0,
+        panY: 0,
+      };
+    }
+  }, [cameraView, project.canvas.height, project.name]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    let renderer: WebGLRigRenderer;
+    try {
+      renderer = new WebGLRigRenderer(canvas);
+      rendererRef.current = renderer;
+    } catch (err) {
+      setWebglError(err instanceof Error ? err.message : "Error inicializando WebGL2");
+      return;
+    }
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(parent.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(parent.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+
+    let rafId = 0;
+    let lastTs = performance.now();
+    let frameCount = 0;
+    let fpsAccum = 0;
+
+    const tick = (ts: number) => {
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+
+      frameCount++;
+      fpsAccum += dt;
+      if (fpsAccum >= 0.5) {
+        setFps(Math.round(frameCount / fpsAccum));
+        frameCount = 0;
+        fpsAccum = 0;
+      }
+
+      const props = latestProps.current;
+      // Smooth pointer tracking
+      const ptr = pointerRef.current;
+      ptr.x += (ptr.targetX - ptr.x) * Math.min(1, dt * 10);
+      ptr.y += (ptr.targetY - ptr.y) * Math.min(1, dt * 10);
+
+      let lipVolume = 0;
+      let lipForm = 0.4;
+      if (props.lipSyncEnabled && lipSync.isActive()) {
+        const sample = lipSync.sample(props.lipSensitivity);
+        lipVolume = sample.volume;
+        lipForm = sample.vowelForm;
+        props.onMicLevel?.(lipVolume);
+      }
+
+      // Smooth camera preset animation
+      const ct = camTargetRef.current;
+      if (ct.active) {
+        const k = Math.min(1, dt * 10);
+        renderer.zoom += (ct.zoom - renderer.zoom) * k;
+        renderer.panX += (ct.panX - renderer.panX) * k;
+        renderer.panY += (ct.panY - renderer.panY) * k;
+        if (
+          Math.abs(ct.zoom - renderer.zoom) < 0.004 &&
+          Math.abs(ct.panX - renderer.panX) < 0.5 &&
+          Math.abs(ct.panY - renderer.panY) < 0.5
+        ) {
+          renderer.zoom = ct.zoom;
+          renderer.panX = ct.panX;
+          renderer.panY = ct.panY;
+          ct.active = false;
+        }
+      }
+
+      const states = engine.evaluate(props.project, dt, {
+        pointerX: ptr.x,
+        pointerY: ptr.y,
+        trackingEnabled: props.trackingEnabled,
+        lipVolume,
+        lipForm,
+        lipSyncEnabled: props.lipSyncEnabled,
+        mouthScale: props.mouthScale,
+        modelYawDeg: props.modelYawDeg,
+      });
+
+      renderer.render(
+        states,
+        props.project.canvas.width,
+        props.project.canvas.height,
+        props.bgMode,
+        props.overlayMode,
+        props.selectedLayerId
+      );
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+      renderer.dispose();
+      rendererRef.current = null;
+    };
+  }, [engine, lipSync]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    pointerRef.current.targetX = Math.max(-1, Math.min(1, nx));
+    pointerRef.current.targetY = Math.max(-1, Math.min(1, ny));
+
+    if (dragRef.current.dragging && rendererRef.current) {
+      camTargetRef.current.active = false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dx = (e.clientX - dragRef.current.lastX) * dpr;
+      const dy = (e.clientY - dragRef.current.lastY) * dpr;
+      rendererRef.current.panX += dx;
+      rendererRef.current.panY += dy;
+      dragRef.current.lastX = e.clientX;
+      dragRef.current.lastY = e.clientY;
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button === 1 || e.button === 2 || e.altKey) {
+      dragRef.current = { dragging: true, lastX: e.clientX, lastY: e.clientY };
+    }
+  };
+
+  const handleMouseUp = () => {
+    dragRef.current.dragging = false;
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!rendererRef.current) return;
+    camTargetRef.current.active = false;
+    const factor = e.deltaY < 0 ? 1.08 : 0.92;
+    rendererRef.current.zoom = Math.max(0.35, Math.min(5.0, rendererRef.current.zoom * factor));
+  };
+
+  const resetCamera = () => {
+    onChangeCameraView("full_body");
+    onChangeModelYaw(0);
+    if (!rendererRef.current) return;
+    rendererRef.current.zoom = 1;
+    rendererRef.current.panX = 0;
+    rendererRef.current.panY = 0;
+  };
+
+  const bgClass =
+    bgMode === "transparent"
+      ? "bg-transparent"
+      : bgMode === "chroma_green"
+      ? "bg-[#00ff00]"
+      : bgMode === "chroma_blue"
+      ? "bg-[#0040ff]"
+      : "bg-[radial-gradient(circle_at_center,_rgba(249,115,22,0.08)_0%,_rgba(14,14,18,1)_72%)]";
+
+  return (
+    <div
+      className={`relative flex-1 h-full overflow-hidden select-none ${bgClass}`}
+      onMouseMove={handleMouseMove}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+      onWheel={handleWheel}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <canvas ref={canvasRef} className="w-full h-full block" />
+
+      {webglError && (
+        <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/90 text-red-400 text-sm p-6">
+          {webglError}
+        </div>
+      )}
+
+      {/* Floating Viewport HUD (hidden in OBS clean mode except subtle hover exit button) */}
+      {!obsCleanMode ? (
+        <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+          <div className="pointer-events-auto flex items-center gap-1.5 bg-zinc-900/85 border border-zinc-800 rounded-xl px-2.5 py-1.5 backdrop-blur-md text-[11px] text-zinc-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="font-mono font-medium">{fps} FPS</span>
+            <span className="text-zinc-600">|</span>
+            <span className="text-zinc-400">WebGL2 2.5D</span>
+            <span className="text-zinc-600">|</span>
+            <span className="text-zinc-400">Rueda: Zoom · Click Der.: Mover</span>
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5 bg-zinc-900/85 border border-zinc-800 rounded-xl p-1 backdrop-blur-md">
+            {(["none", "mesh", "warp", "pivots", "all"] as EditorOverlayMode[]).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => onOverlayChange(mode)}
+                className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
+                  overlayMode === mode
+                    ? "bg-orange-500 text-zinc-950"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
+                }`}
+              >
+                {mode === "mesh" && <Grid3X3 className="w-3 h-3" />}
+                {mode === "none" ? "Limpio" : mode === "mesh" ? "Malla" : mode === "warp" ? "Warp" : mode === "pivots" ? "Pivote" : "Todo"}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={resetCamera}
+              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition cursor-pointer"
+              title="Restablecer cámara"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onToggleObsClean}
+              className="px-2 py-1 rounded-lg text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer flex items-center gap-1"
+              title="Modo Captura OBS (oculta paneles)"
+            >
+              <Maximize2 className="w-3 h-3" />
+              OBS
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={onToggleObsClean}
+          className="absolute top-3 right-3 opacity-20 hover:opacity-100 transition bg-zinc-900/90 border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
+        >
+          <Minimize2 className="w-3.5 h-3.5" />
+          Salir de Modo OBS
+        </button>
+      )}
+
+      {/* Camera Views + Future 360° Model Rotation Dock */}
+      {!obsCleanMode && (
+        <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div className="pointer-events-none hidden lg:flex items-center gap-2 text-[11px] text-zinc-400 bg-zinc-900/75 border border-zinc-800/80 px-2.5 py-1.5 rounded-lg backdrop-blur">
+            <Eye className="w-3.5 h-3.5 text-orange-400" />
+            <span>Teclas 1–6: Expresiones · Espacio: Parpadeo</span>
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-2.5 py-1.5 backdrop-blur-md shadow-xl">
+            <div className="flex items-center gap-1 pr-2 border-r border-zinc-800">
+              <User className="w-3.5 h-3.5 text-orange-400 mr-0.5" />
+              {(
+                [
+                  { id: "closeup", label: "Rostro" },
+                  { id: "half_body", label: "Medio Cuerpo" },
+                  { id: "full_body", label: "Cuerpo Completo" },
+                ] as const
+              ).map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => onChangeCameraView(v.id)}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+                    cameraView === v.id
+                      ? "bg-orange-500 text-zinc-950"
+                      : "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100"
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 text-[11px] text-zinc-300">
+              <Rotate3d className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span className="text-zinc-400 hidden sm:inline">Giro</span>
+              <input
+                type="range"
+                min={-45}
+                max={45}
+                step={1}
+                value={modelYawDeg}
+                onChange={(e) => onChangeModelYaw(Number(e.target.value))}
+                className="w-24 h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+                title="Rotación horizontal del modelo (preparado para vistas 360°)"
+              />
+              <button
+                type="button"
+                onClick={() => onChangeModelYaw(0)}
+                className="font-mono text-[10px] w-10 text-center px-1 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 cursor-pointer"
+                title="Centrar rotación a 0°"
+              >
+                {modelYawDeg > 0 ? `+${modelYawDeg}°` : `${modelYawDeg}°`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

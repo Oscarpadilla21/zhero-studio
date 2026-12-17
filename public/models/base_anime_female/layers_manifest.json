@@ -1,0 +1,654 @@
+{
+  "character": "Base Anime Femenina (Color Piel)",
+  "style": "japanese_anime_vtuber_base",
+  "generator": "zhero-base-builder-v2",
+  "canvas": {
+    "width": 864,
+    "height": 1152,
+    "background": "transparent"
+  },
+  "pivots": {
+    "neck_pivot": {
+      "x": 432,
+      "y": 602
+    },
+    "head_center": {
+      "x": 432,
+      "y": 343
+    },
+    "eyes_center": {
+      "x": 432,
+      "y": 379
+    },
+    "mouth_center": {
+      "x": 432,
+      "y": 484
+    }
+  },
+  "layers": [
+    {
+      "z": 1,
+      "id": "back_hair",
+      "file": "layers/01_back_hair.png",
+      "group": "head_back",
+      "physics": "hair_sway",
+      "visible": true
+    },
+    {
+      "z": 2,
+      "id": "body_torso",
+      "file": "layers/02_body_torso.png",
+      "group": "body",
+      "physics": "breathing",
+      "visible": true
+    },
+    {
+      "z": 3,
+      "id": "head_base",
+      "file": "layers/03_head_base.png",
+      "group": "head",
+      "physics": "head_tilt",
+      "visible": true
+    },
+    {
+      "z": 4,
+      "id": "eyes_sclera",
+      "file": "layers/04a_eyes_sclera.png",
+      "group": "face_eyes",
+      "state": "sclera",
+      "visible": true
+    },
+    {
+      "z": 4.3,
+      "id": "eyes_irises",
+      "file": "layers/04b_eyes_irises.png",
+      "group": "face_eyes",
+      "state": "iris",
+      "visible": true
+    },
+    {
+      "z": 4.6,
+      "id": "eyes_lashes",
+      "file": "layers/04c_eyes_lashes.png",
+      "group": "face_eyes",
+      "state": "lashes",
+      "visible": true
+    },
+    {
+      "z": 5,
+      "id": "eyes_closed",
+      "file": "layers/05_eyes_closed.png",
+      "group": "face_eyes",
+      "state": "closed",
+      "visible": false
+    },
+    {
+      "z": 5.2,
+      "id": "eyes_happy",
+      "file": "layers/05b_eyes_happy.png",
+      "group": "face_eyes",
+      "state": "happy",
+      "visible": true
+    },
+    {
+      "z": 6,
+      "id": "mouth_closed",
+      "file": "layers/06_mouth_closed.png",
+      "group": "face_mouth",
+      "state": "closed",
+      "visible": true
+    },
+    {
+      "z": 7,
+      "id": "mouth_open_a",
+      "file": "layers/07_mouth_open_a.png",
+      "group": "face_mouth",
+      "state": "open_a",
+      "visible": false
+    },
+    {
+      "z": 8,
+      "id": "mouth_open_o",
+      "file": "layers/08_mouth_open_o.png",
+      "group": "face_mouth",
+      "state": "open_o",
+      "visible": false
+    },
+    {
+      "z": 8.2,
+      "id": "mouth_happy",
+      "file": "layers/08b_mouth_happy.png",
+      "group": "face_mouth",
+      "state": "happy",
+      "visible": true
+    },
+    {
+      "z": 9,
+      "id": "eyebrows",
+      "file": "layers/09_eyebrows.png",
+      "group": "face_brows",
+      "physics": "brow_lift",
+      "visible": true
+    },
+    {
+      "z": 10,
+      "id": "front_hair",
+      "file": "layers/10_front_hair.png",
+      "group": "head_front",
+      "physics": "hair_sway",
+      "visible": true
+    },
+    {
+      "z": 11,
+      "id": "accessory",
+      "file": "layers/11_accessory.png",
+      "group": "hat",
+      "visible": true
+    }
+  ],
+  "asset_variants": {
+    "eyes": [
+      {
+        "id": "violet",
+        "label": "Violeta Anime",
+        "swatch": "#a855f7",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyes_irises": "layers/04b_eyes_irises.png"
+        }
+      },
+      {
+        "id": "cyan",
+        "label": "Cian Neón",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyes_irises": "variants/iris_cyan.png"
+        }
+      },
+      {
+        "id": "amber",
+        "label": "Ámbar Dorado",
+        "swatch": "#f59e0b",
+        "theme": "fantasy",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyes_irises": "variants/iris_amber.png"
+        }
+      },
+      {
+        "id": "emerald",
+        "label": "Esmeralda",
+        "swatch": "#10b981",
+        "theme": "fantasy",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyes_irises": "variants/iris_emerald.png"
+        }
+      },
+      {
+        "id": "crimson",
+        "label": "Carmesí",
+        "swatch": "#ef4444",
+        "theme": "gothic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyes_irises": "variants/iris_crimson.png"
+        }
+      }
+    ],
+    "brows": [
+      {
+        "id": "black",
+        "label": "Negro Anime",
+        "swatch": "#1f2937",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyebrows": "layers/09_eyebrows.png",
+          "eyes_lashes": "layers/04c_eyes_lashes.png",
+          "eyes_closed": "layers/05_eyes_closed.png",
+          "eyes_happy": "layers/05b_eyes_happy.png"
+        }
+      },
+      {
+        "id": "blonde",
+        "label": "Rubio Dorado",
+        "swatch": "#eab308",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyebrows": "variants/brows_blonde.png",
+          "eyes_lashes": "variants/lashes_blonde.png",
+          "eyes_closed": "variants/closed_blonde.png",
+          "eyes_happy": "variants/happy_blonde.png"
+        }
+      },
+      {
+        "id": "pink",
+        "label": "Rosa Sakura",
+        "swatch": "#ec4899",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyebrows": "variants/brows_pink.png",
+          "eyes_lashes": "variants/lashes_pink.png",
+          "eyes_closed": "variants/closed_pink.png",
+          "eyes_happy": "variants/happy_pink.png"
+        }
+      },
+      {
+        "id": "silver",
+        "label": "Plata Anime",
+        "swatch": "#cbd5e1",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "eyebrows": "variants/brows_silver.png",
+          "eyes_lashes": "variants/lashes_silver.png",
+          "eyes_closed": "variants/closed_silver.png",
+          "eyes_happy": "variants/happy_silver.png"
+        }
+      }
+    ],
+    "hair": [
+      {
+        "id": "none",
+        "label": "Sin Cabello (Base)",
+        "swatch": "#fde6d8",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "front_hair": "layers/10_front_hair.png",
+          "back_hair": "layers/01_back_hair.png"
+        }
+      },
+      {
+        "id": "bob_black",
+        "label": "Bob Negro Clásico",
+        "swatch": "#18181b",
+        "theme": "classic",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_black_front.png",
+          "back_hair": "variants/hair_bob_black_back.png"
+        }
+      },
+      {
+        "id": "bob_blonde",
+        "label": "Bob Rubio Idol",
+        "swatch": "#facc15",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_blonde_front.png",
+          "back_hair": "variants/hair_bob_blonde_back.png"
+        }
+      },
+      {
+        "id": "bob_pink",
+        "label": "Bob Rosa Sakura",
+        "swatch": "#f472b6",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_pink_front.png",
+          "back_hair": "variants/hair_bob_pink_back.png"
+        }
+      },
+      {
+        "id": "bob_cyan",
+        "label": "Bob Cian Cyber",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_cyan_front.png",
+          "back_hair": "variants/hair_bob_cyan_back.png"
+        }
+      },
+      {
+        "id": "bob_crimson",
+        "label": "Bob Carmesí",
+        "swatch": "#dc2626",
+        "theme": "gothic",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_crimson_front.png",
+          "back_hair": "variants/hair_bob_crimson_back.png"
+        }
+      },
+      {
+        "id": "bob_lavender",
+        "label": "Bob Lavanda",
+        "swatch": "#a855f7",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bob_lavender_front.png",
+          "back_hair": "variants/hair_bob_lavender_back.png"
+        }
+      },
+      {
+        "id": "long_black",
+        "label": "Largo Negro Liso",
+        "swatch": "#18181b",
+        "theme": "classic",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_long_black_front.png",
+          "back_hair": "variants/hair_long_black_back.png"
+        }
+      },
+      {
+        "id": "long_blonde",
+        "label": "Largo Rubio",
+        "swatch": "#eab308",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_long_blonde_front.png",
+          "back_hair": "variants/hair_long_blonde_back.png"
+        }
+      },
+      {
+        "id": "long_white",
+        "label": "Largo Blanco Plata",
+        "swatch": "#e2e8f0",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_long_white_front.png",
+          "back_hair": "variants/hair_long_white_back.png"
+        }
+      },
+      {
+        "id": "twintails_pink",
+        "label": "Coletas Rosa Idol",
+        "swatch": "#ec4899",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_twintails_pink_front.png",
+          "back_hair": "variants/hair_twintails_pink_back.png"
+        }
+      },
+      {
+        "id": "twintails_black",
+        "label": "Coletas Negro Gótico",
+        "swatch": "#27272a",
+        "theme": "gothic",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_twintails_black_front.png",
+          "back_hair": "variants/hair_twintails_black_back.png"
+        }
+      },
+      {
+        "id": "twintails_cyber",
+        "label": "Coletas Cyber Ombré",
+        "swatch": "#22d3ee",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_twintails_cyber_front.png",
+          "back_hair": "variants/hair_twintails_cyber_back.png"
+        }
+      },
+      {
+        "id": "twintails_lavender",
+        "label": "Coletas Lavanda",
+        "swatch": "#c084fc",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_twintails_lavender_front.png",
+          "back_hair": "variants/hair_twintails_lavender_back.png"
+        }
+      },
+      {
+        "id": "buns_pink",
+        "label": "Chongos Rosa Kawaii",
+        "swatch": "#f472b6",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_buns_pink_front.png",
+          "back_hair": "variants/hair_buns_pink_back.png"
+        }
+      },
+      {
+        "id": "buns_black",
+        "label": "Chongos Negro",
+        "swatch": "#18181b",
+        "theme": "casual",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_buns_black_front.png",
+          "back_hair": "variants/hair_buns_black_back.png"
+        }
+      },
+      {
+        "id": "buns_white",
+        "label": "Chongos Blanco",
+        "swatch": "#f1f5f9",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_buns_white_front.png",
+          "back_hair": "variants/hair_buns_white_back.png"
+        }
+      },
+      {
+        "id": "curly_galaxy",
+        "label": "Rizado Galaxia",
+        "swatch": "#8b5cf6",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_curly_galaxy_front.png",
+          "back_hair": "variants/hair_curly_galaxy_back.png"
+        }
+      },
+      {
+        "id": "curly_blonde",
+        "label": "Rizado Rubio",
+        "swatch": "#f59e0b",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_curly_blonde_front.png",
+          "back_hair": "variants/hair_curly_blonde_back.png"
+        }
+      },
+      {
+        "id": "bangs_cyber_pink",
+        "label": "Flequillo Cyber Rosa",
+        "swatch": "#ec4899",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bangs_cyber_pink_front.png",
+          "back_hair": "variants/hair_bangs_cyber_pink_back.png"
+        }
+      },
+      {
+        "id": "bangs_cyber_black",
+        "label": "Flequillo Cyber Negro",
+        "swatch": "#18181b",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "front_hair": "variants/hair_bangs_cyber_black_front.png",
+          "back_hair": "variants/hair_bangs_cyber_black_back.png"
+        }
+      }
+    ],
+    "outfit": [
+      {
+        "id": "base_white",
+        "label": "Base Blanca Limpia",
+        "swatch": "#f4f4f5",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "layers/02_body_torso.png"
+        }
+      },
+      {
+        "id": "top_red",
+        "label": "Top Rojo Clásico",
+        "swatch": "#dc2626",
+        "theme": "casual",
+        "pack": "Core Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_top_red.png"
+        }
+      },
+      {
+        "id": "outfit_cyber",
+        "label": "Chaqueta Cyber Tech",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_outfit_cyber.png"
+        }
+      },
+      {
+        "id": "outfit_sweater",
+        "label": "Suéter Cozy Casual",
+        "swatch": "#f59e0b",
+        "theme": "casual",
+        "pack": "Core Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_outfit_sweater.png"
+        }
+      },
+      {
+        "id": "goth_black",
+        "label": "Prenda Negra Gótica",
+        "swatch": "#27272a",
+        "theme": "gothic",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_goth_black.png"
+        }
+      },
+      {
+        "id": "idol_pink",
+        "label": "Prenda Rosa Idol",
+        "swatch": "#f472b6",
+        "theme": "idol",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_idol_pink.png"
+        }
+      },
+      {
+        "id": "cyber_cyan",
+        "label": "Prenda Cian Cyber",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_cyber_cyan.png"
+        }
+      },
+      {
+        "id": "school_navy",
+        "label": "Prenda Azul Escolar",
+        "swatch": "#2563eb",
+        "theme": "casual",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_school_navy.png"
+        }
+      },
+      {
+        "id": "lavender_pastel",
+        "label": "Prenda Lavanda Pastel",
+        "swatch": "#a855f7",
+        "theme": "fantasy",
+        "pack": "Base Anime",
+        "overrides": {
+          "body_torso": "variants/outfit_lavender_pastel.png"
+        }
+      }
+    ],
+    "accessory": [
+      {
+        "id": "none",
+        "label": "Sin Accesorio",
+        "swatch": "#3f3f46",
+        "theme": "classic",
+        "pack": "Base Anime",
+        "overrides": {
+          "accessory": "layers/11_accessory.png"
+        }
+      },
+      {
+        "id": "cat_ears_black",
+        "label": "Orejas de Gato Negras",
+        "swatch": "#18181b",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_black.png"
+        }
+      },
+      {
+        "id": "cat_ears_pink",
+        "label": "Orejas de Gato Rosas",
+        "swatch": "#f472b6",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_pink.png"
+        }
+      },
+      {
+        "id": "cat_ears_gold",
+        "label": "Orejas de Gato Doradas",
+        "swatch": "#f59e0b",
+        "theme": "fantasy",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_gold.png"
+        }
+      },
+      {
+        "id": "cat_ears_white",
+        "label": "Orejas de Gato Blancas",
+        "swatch": "#f1f5f9",
+        "theme": "idol",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_cat_ears_white.png"
+        }
+      },
+      {
+        "id": "glasses",
+        "label": "Lentes Anime",
+        "swatch": "#64748b",
+        "theme": "casual",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_glasses.png"
+        }
+      },
+      {
+        "id": "headphones",
+        "label": "Audífonos Gamer",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Core Anime",
+        "overrides": {
+          "accessory": "variants/acc_headphones.png"
+        }
+      }
+    ]
+  }
+}

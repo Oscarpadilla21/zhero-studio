@@ -1,0 +1,12 @@
+name = "zhero-studio-auth"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zhero-auth-db"
+database_id = "4ae5b61c-1a7c-49e6-99e2-5e080dad3887"
+
+[vars]
+APP_NAME = "Zhero Studio 2.5D"
+TOKEN_TTL_SECONDS = "604800"
