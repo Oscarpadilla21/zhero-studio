@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { LayoutTemplate, LogOut, RefreshCw, Shield, Sparkles } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronDown, LayoutTemplate, LogOut, RefreshCw, Shield, Sparkles } from "lucide-react";
 import { AuthSession } from "./types/auth";
 import { invoke } from "@tauri-apps/api/core";
+import pkg from "../package.json";
 import {
   AssetVariantCatalog,
   BackgroundMode,
@@ -69,6 +70,19 @@ export const App: React.FC = () => {
   const [trackingMode, setTrackingMode] = useState<TrackingMode>("global_mouse");
   const [floatingAlwaysOnTop, setFloatingAlwaysOnTop] = useState(false);
   const [prevBgBeforeObs, setPrevBgBeforeObs] = useState<BackgroundMode>("studio");
+  const [modelMenuOpen, setModelMenuOpen] = useState(false);
+  const modelMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!modelMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (modelMenuRef.current && !modelMenuRef.current.contains(e.target as Node)) {
+        setModelMenuOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onDown);
+    return () => window.removeEventListener("mousedown", onDown);
+  }, [modelMenuOpen]);
   const [autoBlinkEnabled, setAutoBlinkEnabled] = useState(true);
   const [autoBreathEnabled, setAutoBreathEnabled] = useState(true);
   const [physicsEnabled, setPhysicsEnabled] = useState(true);
@@ -260,7 +274,7 @@ export const App: React.FC = () => {
       if (info) {
         setUpdateInfo(info);
       } else {
-        setStatusMsg("Ya tienes la última versión instalada (v0.1.0).");
+        setStatusMsg(`Ya tienes la última versión instalada (v${pkg.version}).`);
         setTimeout(() => setStatusMsg(null), 3000);
       }
     } finally {
@@ -519,20 +533,46 @@ export const App: React.FC = () => {
             </div>
             <span className="font-bold text-sm tracking-tight text-zinc-100">Zhero Studio 2.5D</span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
-              v0.1.2
+              v{pkg.version}
             </span>
-            <select
-              value={activeModelId}
-              onChange={(e) => handleSelectBuiltInModel(e.target.value)}
-              className="ml-1 bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-zinc-200 focus:outline-none focus:border-orange-500 cursor-pointer"
-              title="Modelos autorizados para tu cuenta"
-            >
-              {availableModels.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
+            <div ref={modelMenuRef} className="relative ml-1">
+              <button
+                type="button"
+                onClick={() => setModelMenuOpen((v) => !v)}
+                className="flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-zinc-200 transition cursor-pointer max-w-[320px]"
+                title="Modelos autorizados para tu cuenta"
+              >
+                <span className="truncate">
+                  {availableModels.find((m) => m.id === activeModelId)?.label ?? availableModels[0]?.label ?? "Seleccionar modelo"}
+                </span>
+                <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 shrink-0 transition-transform ${modelMenuOpen ? "rotate-180" : ""}`} />
+              </button>
+              {modelMenuOpen && (
+                <div className="absolute left-0 top-full mt-1.5 w-80 bg-zinc-950 border border-zinc-800 rounded-xl shadow-2xl py-1 z-50">
+                  {availableModels.map((m) => {
+                    const isActive = m.id === activeModelId;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          setModelMenuOpen(false);
+                          handleSelectBuiltInModel(m.id);
+                        }}
+                        className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition cursor-pointer ${
+                          isActive
+                            ? "bg-orange-500/15 text-orange-200 font-semibold"
+                            : "text-zinc-300 hover:bg-zinc-900 hover:text-zinc-100"
+                        }`}
+                      >
+                        <span className="truncate">{m.label}</span>
+                        {isActive && <Check className="w-3.5 h-3.5 text-orange-400 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => setTemplateModalOpen(true)}
