@@ -9,6 +9,23 @@ import { applyColorTuningToLayers } from "../engine/animeAssetCatalog";
 
 const STATE_KEY_PREFIX = "zhero_studio_state_v1:";
 const PRESETS_KEY_PREFIX = "zhero_studio_presets_v1:";
+const LAST_MODEL_KEY = "zhero_studio_last_model_v1";
+
+export function saveLastActiveModelId(modelId: string): void {
+  try {
+    localStorage.setItem(LAST_MODEL_KEY, modelId);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadLastActiveModelId(): string | null {
+  try {
+    return localStorage.getItem(LAST_MODEL_KEY);
+  } catch {
+    return null;
+  }
+}
 
 export function saveLastModelState(modelId: string, state: SavedCharacterState): void {
   try {

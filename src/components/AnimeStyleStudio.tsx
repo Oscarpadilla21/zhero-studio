@@ -256,7 +256,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
             }`}
           >
             <Bookmark className="w-3 h-3" />
-            ({savedPresets.length})
+            Guardar ({savedPresets.length})
           </button>
         </div>
       </div>

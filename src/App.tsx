@@ -32,8 +32,10 @@ import {
 import {
   applySavedStateToRig,
   exportPresetsJson,
+  loadLastActiveModelId,
   loadLastModelState,
   loadPresetsForModel,
+  saveLastActiveModelId,
   saveLastModelState,
   savePresetsForModel,
 } from "./services/presetStorage";
@@ -54,7 +56,8 @@ export const App: React.FC = () => {
   const [checkingUpdate, setCheckingUpdate] = useState(false);
 
   const [project, setProject] = useState<RigProject | null>(null);
-  const [activeModelId, setActiveModelId] = useState<string>("zyru");
+  const [activeModelId, setActiveModelId] = useState<string>(() => loadLastActiveModelId() || "ansecedi");
+  const loadedModelIdRef = useRef<string | null>(null);
   const [savedPresets, setSavedPresets] = useState<CharacterPreset[]>([]);
   const [selectedLayerId, setSelectedLayerId] = useState<string | null>(null);
   const [cameraView, setCameraView] = useState<CameraViewPreset>("full_body");
@@ -120,21 +123,27 @@ export const App: React.FC = () => {
     });
   }, [session]);
 
-  // Load first allowed built-in character for the logged-in user
+  // Load last used (or first allowed) built-in character for the logged-in user
   useEffect(() => {
     if (!session || project) return;
-    const initialId = availableModels.some((m) => m.id === activeModelId)
-      ? activeModelId
-      : availableModels[0]?.id || "zyru";
-    setActiveModelId(initialId);
-    loadBuiltInModel(initialId)
+    const savedLastId = loadLastActiveModelId();
+    const preferredId =
+      savedLastId && availableModels.some((m) => m.id === savedLastId)
+        ? savedLastId
+        : availableModels.some((m) => m.id === activeModelId)
+        ? activeModelId
+        : availableModels[0]?.id || "ansecedi";
+    loadBuiltInModel(preferredId)
       .then((rig) => {
-        const saved = loadLastModelState(initialId);
+        const saved = loadLastModelState(preferredId);
         const hydrated = saved ? applySavedStateToRig(rig, saved) : rig;
         if (saved?.cameraView) setCameraView(saved.cameraView);
         if (saved?.bgMode) setBgMode(saved.bgMode);
+        loadedModelIdRef.current = preferredId;
+        setActiveModelId(preferredId);
+        saveLastActiveModelId(preferredId);
         setProject(hydrated);
-        setSavedPresets(loadPresetsForModel(initialId));
+        setSavedPresets(loadPresetsForModel(preferredId));
         setSelectedLayerId(hydrated.layers[0]?.id ?? null);
       })
       .catch((err) => {
@@ -144,7 +153,7 @@ export const App: React.FC = () => {
 
   // Auto-save active character state (outfit, hair, expression, camera, bg, params) per model
   useEffect(() => {
-    if (!project) return;
+    if (!project || loadedModelIdRef.current !== activeModelId) return;
     const paramValues: Record<string, number> = {};
     for (const p of project.parameters) {
       paramValues[p.id] = p.value;
@@ -161,13 +170,15 @@ export const App: React.FC = () => {
   }, [activeModelId, project, cameraView, bgMode]);
 
   const handleSelectBuiltInModel = async (modelId: string) => {
-    setActiveModelId(modelId);
     try {
       const rig = await loadBuiltInModel(modelId);
       const saved = loadLastModelState(modelId);
       const hydrated = saved ? applySavedStateToRig(rig, saved) : rig;
       if (saved?.cameraView) setCameraView(saved.cameraView);
       if (saved?.bgMode) setBgMode(saved.bgMode);
+      loadedModelIdRef.current = modelId;
+      setActiveModelId(modelId);
+      saveLastActiveModelId(modelId);
       setProject(hydrated);
       setSavedPresets(loadPresetsForModel(modelId));
       setSelectedLayerId(hydrated.layers[0]?.id ?? null);
@@ -447,14 +458,19 @@ export const App: React.FC = () => {
   const handleSelectTemplate = async (template: CharacterTemplateDefinition) => {
     try {
       const rig = await template.load();
+      const saved = loadLastModelState(template.modelId);
+      const hydrated = saved ? applySavedStateToRig(rig, saved) : rig;
+      loadedModelIdRef.current = template.modelId;
       setActiveModelId(template.modelId);
-      setProject(rig);
+      saveLastActiveModelId(template.modelId);
+      setProject(hydrated);
       setSavedPresets(loadPresetsForModel(template.modelId));
-      setSelectedLayerId(rig.layers[0]?.id ?? null);
-      setCameraView(template.canvas.height > 2000 ? "full_body" : "closeup");
+      setSelectedLayerId(hydrated.layers[0]?.id ?? null);
+      setCameraView(saved?.cameraView ?? (template.canvas.height > 2000 ? "full_body" : "closeup"));
+      if (saved?.bgMode) setBgMode(saved.bgMode);
       engine.resetPhysics();
-      setStatusMsg(`Base "${template.name}" lista — personaliza cabello, ojos, ropa y colores en Estilo.`);
-      setTimeout(() => setStatusMsg(null), 4000);
+      setStatusMsg(`Modelo "${template.name}" cargado.`);
+      setTimeout(() => setStatusMsg(null), 3500);
     } catch (err) {
       setStatusMsg(err instanceof Error ? err.message : "Error cargando base anime.");
     }
@@ -504,6 +520,7 @@ export const App: React.FC = () => {
     setFloatingAlwaysOnTop(false);
     invoke("set_floating_window", { alwaysOnTop: false, borderless: false }).catch(() => {});
     await logoutSession(session);
+    loadedModelIdRef.current = null;
     setProject(null);
     setSession(null);
   };

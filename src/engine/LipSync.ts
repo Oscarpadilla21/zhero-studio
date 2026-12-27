@@ -21,6 +21,9 @@ export class LipSyncAnalyzer {
     if (this.active) return;
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
     this.ctx = new AudioContext();
+    if (this.ctx.state === "suspended") {
+      await this.ctx.resume();
+    }
     const source = this.ctx.createMediaStreamSource(this.stream);
     this.analyser = this.ctx.createAnalyser();
     this.analyser.fftSize = 512;
