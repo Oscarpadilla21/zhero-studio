@@ -10,3 +10,4 @@ auth-worker/.wrangler/
 data/
 raven_backup_*/
 *.orig.png
+entrega_*/
