@@ -1,6 +1,6 @@
 [package]
 name = "zhero-studio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zhero Studio 2.5D - Visor y Editor de Rig 2.5D con actualizaciones y login cerrado"
 authors = ["Oscar Padilla"]
 edition = "2021"
