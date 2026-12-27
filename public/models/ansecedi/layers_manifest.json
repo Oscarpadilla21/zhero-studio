@@ -52,7 +52,7 @@
     {
       "z": 2.1,
       "id": "arm_left",
-      "file": "layers/02b_arm_left.png",
+      "file": "variants/arm_none.png",
       "group": "body",
       "physics": "arm_sway",
       "visible": true,
@@ -66,7 +66,7 @@
     {
       "z": 2.15,
       "id": "arm_right",
-      "file": "layers/02c_arm_right.png",
+      "file": "variants/arm_none.png",
       "group": "body",
       "physics": "arm_sway",
       "visible": true,
@@ -211,8 +211,8 @@
         "pack": "Ansecedi Full Body",
         "overrides": {
           "body_torso": "layers/02_body_torso.png",
-          "arm_left": "layers/02b_arm_left.png",
-          "arm_right": "layers/02c_arm_right.png"
+          "arm_left": "variants/arm_none.png",
+          "arm_right": "variants/arm_none.png"
         }
       },
       {
@@ -223,8 +223,8 @@
         "pack": "Ansecedi Full Body",
         "overrides": {
           "body_torso": "variants/outfit_techwear_torso.png",
-          "arm_left": "variants/outfit_techwear_arm_left.png",
-          "arm_right": "variants/outfit_techwear_arm_right.png"
+          "arm_left": "variants/arm_none.png",
+          "arm_right": "variants/arm_none.png"
         }
       },
       {
@@ -235,8 +235,8 @@
         "pack": "Ansecedi Full Body",
         "overrides": {
           "body_torso": "variants/outfit_varsity_torso.png",
-          "arm_left": "variants/outfit_varsity_arm_left.png",
-          "arm_right": "variants/outfit_varsity_arm_right.png"
+          "arm_left": "variants/arm_none.png",
+          "arm_right": "variants/arm_none.png"
         }
       }
     ],

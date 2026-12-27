@@ -213,6 +213,8 @@ export type EditorOverlayMode = "none" | "mesh" | "warp" | "pivots" | "all";
 
 export type ActiveVariantMap = Partial<Record<keyof AssetVariantCatalog, string>>;
 
+export type TrackingMode = "global_mouse" | "auto_idle" | "window_mouse" | "off";
+
 export interface SavedCharacterState {
   activeVariants?: ActiveVariantMap;
   colorTuning?: Partial<Record<ColorGroupKey, LayerColorTuning>>;

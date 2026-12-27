@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { LayoutTemplate, LogOut, RefreshCw, Shield, Sparkles } from "lucide-react";
 import { AuthSession } from "./types/auth";
+import { invoke } from "@tauri-apps/api/core";
 import {
   AssetVariantCatalog,
   BackgroundMode,
@@ -11,6 +12,7 @@ import {
   LayerColorTuning,
   RigLayer,
   RigProject,
+  TrackingMode,
 } from "./types/rig";
 import { logoutSession, verifyStoredSession } from "./services/authService";
 import { checkForAppUpdate, UpdateInfo } from "./services/updaterService";
@@ -64,6 +66,9 @@ export const App: React.FC = () => {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
   const [trackingEnabled, setTrackingEnabled] = useState(true);
+  const [trackingMode, setTrackingMode] = useState<TrackingMode>("global_mouse");
+  const [floatingAlwaysOnTop, setFloatingAlwaysOnTop] = useState(false);
+  const [prevBgBeforeObs, setPrevBgBeforeObs] = useState<BackgroundMode>("studio");
   const [autoBlinkEnabled, setAutoBlinkEnabled] = useState(true);
   const [autoBreathEnabled, setAutoBreathEnabled] = useState(true);
   const [physicsEnabled, setPhysicsEnabled] = useState(true);
@@ -441,10 +446,51 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleToggleObsClean = () => {
+    setObsCleanMode((prev) => {
+      const next = !prev;
+      if (next) {
+        if (bgMode === "studio") {
+          setPrevBgBeforeObs(bgMode);
+          setBgMode("chroma_green");
+        }
+        invoke("set_floating_window", { alwaysOnTop: floatingAlwaysOnTop, borderless: true }).catch(() => {});
+      } else {
+        if (bgMode === "chroma_green" && prevBgBeforeObs === "studio") {
+          setBgMode("studio");
+        }
+        setFloatingAlwaysOnTop(false);
+        invoke("set_floating_window", { alwaysOnTop: false, borderless: false }).catch(() => {});
+      }
+      return next;
+    });
+  };
+
+  const handleToggleFloatingAlwaysOnTop = () => {
+    setFloatingAlwaysOnTop((prev) => {
+      const next = !prev;
+      invoke("set_floating_window", { alwaysOnTop: next, borderless: obsCleanMode }).catch(() => {});
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (!obsCleanMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleToggleObsClean();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [obsCleanMode, bgMode, prevBgBeforeObs, floatingAlwaysOnTop]);
+
   const handleLogout = async () => {
     lipSync.stop();
     setLipSyncEnabled(false);
+    setObsCleanMode(false);
+    setFloatingAlwaysOnTop(false);
+    invoke("set_floating_window", { alwaysOnTop: false, borderless: false }).catch(() => {});
     await logoutSession(session);
+    setProject(null);
     setSession(null);
   };
 
@@ -473,7 +519,7 @@ export const App: React.FC = () => {
             </div>
             <span className="font-bold text-sm tracking-tight text-zinc-100">Zhero Studio 2.5D</span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
-              v0.1.0
+              v0.1.2
             </span>
             <select
               value={activeModelId}
@@ -563,13 +609,21 @@ export const App: React.FC = () => {
             lipSensitivity={lipSensitivity}
             mouthScale={mouthScale}
             trackingEnabled={trackingEnabled}
+            trackingMode={trackingMode}
+            onChangeTrackingMode={(mode) => {
+              setTrackingMode(mode);
+              setTrackingEnabled(mode !== "off");
+            }}
             bgMode={bgMode}
+            onChangeBgMode={setBgMode}
             overlayMode={overlayMode}
             selectedLayerId={selectedLayerId}
             cameraView={cameraView}
             modelYawDeg={modelYawDeg}
             obsCleanMode={obsCleanMode}
-            onToggleObsClean={() => setObsCleanMode((v) => !v)}
+            floatingAlwaysOnTop={floatingAlwaysOnTop}
+            onToggleFloatingAlwaysOnTop={handleToggleFloatingAlwaysOnTop}
+            onToggleObsClean={handleToggleObsClean}
             onOverlayChange={setOverlayMode}
             onChangeCameraView={handleChangeCameraView}
             onChangeModelYaw={setModelYawDeg}

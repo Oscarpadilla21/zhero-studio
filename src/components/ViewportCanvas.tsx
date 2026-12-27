@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Eye, Grid3X3, Maximize2, Minimize2, Rotate3d, RotateCcw, User } from "lucide-react";
-import { BackgroundMode, CameraViewPreset, EditorOverlayMode, RigProject } from "../types/rig";
+import { Grid3X3, Maximize2, Minimize2, MousePointer2, Pin, Rotate3d, RotateCcw, Sparkles, User } from "lucide-react";
+import { invoke } from "@tauri-apps/api/core";
+import { BackgroundMode, CameraViewPreset, EditorOverlayMode, RigProject, TrackingMode } from "../types/rig";
 import { RigEngine } from "../engine/RigEngine";
 import { WebGLRigRenderer } from "../engine/WebGLRenderer";
 import { LipSyncAnalyzer } from "../engine/LipSync";
@@ -13,12 +14,17 @@ interface ViewportCanvasProps {
   lipSensitivity: number;
   mouthScale: number;
   trackingEnabled: boolean;
+  trackingMode: TrackingMode;
+  onChangeTrackingMode: (mode: TrackingMode) => void;
   bgMode: BackgroundMode;
+  onChangeBgMode: (bg: BackgroundMode) => void;
   overlayMode: EditorOverlayMode;
   selectedLayerId: string | null;
   cameraView: CameraViewPreset;
   modelYawDeg: number;
   obsCleanMode: boolean;
+  floatingAlwaysOnTop: boolean;
+  onToggleFloatingAlwaysOnTop: () => void;
   onToggleObsClean: () => void;
   onOverlayChange: (mode: EditorOverlayMode) => void;
   onChangeCameraView: (view: CameraViewPreset) => void;
@@ -34,12 +40,17 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
   lipSensitivity,
   mouthScale,
   trackingEnabled,
+  trackingMode,
+  onChangeTrackingMode,
   bgMode,
+  onChangeBgMode,
   overlayMode,
   selectedLayerId,
   cameraView,
   modelYawDeg,
   obsCleanMode,
+  floatingAlwaysOnTop,
+  onToggleFloatingAlwaysOnTop,
   onToggleObsClean,
   onOverlayChange,
   onChangeCameraView,
@@ -48,7 +59,7 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rendererRef = useRef<WebGLRigRenderer | null>(null);
-  const pointerRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const pointerRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, lastMoveTs: performance.now() });
   const dragRef = useRef({ dragging: false, lastX: 0, lastY: 0 });
   const camTargetRef = useRef<{ active: boolean; zoom: number; panX: number; panY: number }>({
     active: false,
@@ -66,6 +77,7 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
     lipSensitivity,
     mouthScale,
     trackingEnabled,
+    trackingMode,
     bgMode,
     overlayMode,
     selectedLayerId,
@@ -78,12 +90,39 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
     lipSensitivity,
     mouthScale,
     trackingEnabled,
+    trackingMode,
     bgMode,
     overlayMode,
     selectedLayerId,
     modelYawDeg,
     onMicLevel,
   };
+
+  // Global OS cursor polling (works even when Zhero Studio is behind a game or OBS!)
+  useEffect(() => {
+    if (trackingMode !== "global_mouse") return;
+    let alive = true;
+    const poll = async () => {
+      try {
+        const res = await invoke<{ ok: boolean; x: number; y: number }>("get_global_cursor_pos");
+        if (!alive || !res?.ok) return;
+        const ptr = pointerRef.current;
+        if (Math.abs(res.x - ptr.targetX) > 0.004 || Math.abs(res.y - ptr.targetY) > 0.004) {
+          ptr.targetX = res.x;
+          ptr.targetY = res.y;
+          ptr.lastMoveTs = performance.now();
+        }
+      } catch {
+        // Running in plain browser without Tauri runtime — window mousemove fallback handles it
+      }
+    };
+    const timer = window.setInterval(poll, 33);
+    poll();
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [trackingMode]);
 
   // Trigger smooth camera transition whenever cameraView or project canvas changes
   useEffect(() => {
@@ -163,10 +202,33 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
       }
 
       const props = latestProps.current;
-      // Smooth pointer tracking
+      // Smooth pointer tracking + organic Auto-Idle life when outside app or in auto_idle mode
       const ptr = pointerRef.current;
-      ptr.x += (ptr.targetX - ptr.x) * Math.min(1, dt * 10);
-      ptr.y += (ptr.targetY - ptr.y) * Math.min(1, dt * 10);
+      const tSec = ts * 0.001;
+      const mode = props.trackingMode;
+      const isActiveTracking = mode !== "off" && props.trackingEnabled;
+
+      let goalX = ptr.targetX;
+      let goalY = ptr.targetY;
+      if (mode === "auto_idle") {
+        // Rich, natural VTuber automatic animation: gentle head sway, organic look-around, subtle nods & pauses
+        const slowWave = Math.sin(tSec * 0.52);
+        const lookHold = Math.tanh(Math.sin(tSec * 0.31) * 1.65) * 0.48;
+        const microNod = Math.sin(tSec * 1.15 + 0.4) * 0.14 + Math.sin(tSec * 0.41 + 1.2) * 0.22;
+        goalX = lookHold + slowWave * 0.16 + Math.sin(tSec * 1.38) * 0.06;
+        goalY = microNod + Math.cos(tSec * 0.85) * 0.08;
+      } else if (mode === "global_mouse" || mode === "window_mouse") {
+        // If mouse has been still for >2s, blend in gentle living idle micro-sway
+        const idleSec = (ts - ptr.lastMoveTs) * 0.001;
+        const idleBlend = Math.max(0, Math.min(1, (idleSec - 2.0) / 2.5));
+        if (idleBlend > 0.001) {
+          goalX = ptr.targetX * (1 - idleBlend * 0.55) + Math.sin(tSec * 0.62) * 0.32 * idleBlend;
+          goalY = ptr.targetY * (1 - idleBlend * 0.55) + Math.sin(tSec * 0.48 + 0.7) * 0.18 * idleBlend;
+        }
+      }
+
+      ptr.x += (goalX - ptr.x) * Math.min(1, dt * 8);
+      ptr.y += (goalY - ptr.y) * Math.min(1, dt * 8);
 
       let lipVolume = 0;
       let lipForm = 0.4;
@@ -199,7 +261,7 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
       const states = engine.evaluate(props.project, dt, {
         pointerX: ptr.x,
         pointerY: ptr.y,
-        trackingEnabled: props.trackingEnabled,
+        trackingEnabled: isActiveTracking,
         lipVolume,
         lipForm,
         lipSyncEnabled: props.lipSyncEnabled,
@@ -235,6 +297,7 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
     pointerRef.current.targetX = Math.max(-1, Math.min(1, nx));
     pointerRef.current.targetY = Math.max(-1, Math.min(1, ny));
+    pointerRef.current.lastMoveTs = performance.now();
 
     if (dragRef.current.dragging && rendererRef.current) {
       camTargetRef.current.active = false;
@@ -349,22 +412,75 @@ export const ViewportCanvas: React.FC<ViewportCanvasProps> = ({
           </div>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={onToggleObsClean}
-          className="absolute top-3 right-3 opacity-20 hover:opacity-100 transition bg-zinc-900/90 border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
-        >
-          <Minimize2 className="w-3.5 h-3.5" />
-          Salir de Modo OBS
-        </button>
+        <div className="absolute top-2.5 right-2.5 opacity-0 hover:opacity-100 transition-opacity duration-200 flex items-center gap-1.5 bg-zinc-950/90 border border-zinc-700/80 rounded-xl p-1.5 backdrop-blur-md shadow-xl">
+          <button
+            type="button"
+            onClick={() => onChangeBgMode(bgMode === "chroma_green" ? "chroma_blue" : "chroma_green")}
+            className="px-2 py-1 rounded-lg text-[11px] font-medium bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 transition cursor-pointer"
+            title="Alternar Chroma Verde / Azul"
+          >
+            {bgMode === "chroma_green" ? "Chroma Verde" : "Chroma Azul"}
+          </button>
+          <button
+            type="button"
+            onClick={onToggleFloatingAlwaysOnTop}
+            className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
+              floatingAlwaysOnTop
+                ? "bg-orange-500 text-zinc-950"
+                : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+            }`}
+            title="Mantener ventana flotante siempre encima"
+          >
+            <Pin className="w-3 h-3" />
+            Encima
+          </button>
+          <button
+            type="button"
+            onClick={onToggleObsClean}
+            className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition flex items-center gap-1 cursor-pointer"
+          >
+            <Minimize2 className="w-3.5 h-3.5" />
+            Salir (Esc)
+          </button>
+        </div>
       )}
 
       {/* Camera Views + Future 360° Model Rotation Dock */}
       {!obsCleanMode && (
         <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div className="pointer-events-none hidden lg:flex items-center gap-2 text-[11px] text-zinc-400 bg-zinc-900/75 border border-zinc-800/80 px-2.5 py-1.5 rounded-lg backdrop-blur">
-            <Eye className="w-3.5 h-3.5 text-orange-400" />
-            <span>Teclas 1–6: Expresiones · Espacio: Parpadeo</span>
+          <div className="pointer-events-auto flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 px-2 py-1 rounded-xl backdrop-blur-md shadow-xl">
+            <MousePointer2 className="w-3.5 h-3.5 text-emerald-400 mr-0.5" />
+            {(
+              [
+                { id: "global_mouse", label: "Mouse Global" },
+                { id: "auto_idle", label: "Auto Vivo" },
+                { id: "window_mouse", label: "Ventana" },
+                { id: "off", label: "Manual" },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => onChangeTrackingMode(m.id)}
+                className={`px-2 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer flex items-center gap-1 ${
+                  trackingMode === m.id
+                    ? "bg-emerald-500 text-zinc-950 font-semibold"
+                    : "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100"
+                }`}
+                title={
+                  m.id === "global_mouse"
+                    ? "Sigue el mouse en toda la pantalla incluso fuera de la app"
+                    : m.id === "auto_idle"
+                    ? "Movimiento automático orgánico (nunca se queda quieto)"
+                    : m.id === "window_mouse"
+                    ? "Solo sigue el mouse dentro de la ventana"
+                    : "Control manual por sliders"
+                }
+              >
+                {m.id === "auto_idle" && <Sparkles className="w-3 h-3" />}
+                {m.label}
+              </button>
+            ))}
           </div>
 
           <div className="pointer-events-auto flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 rounded-xl px-2.5 py-1.5 backdrop-blur-md shadow-xl">
