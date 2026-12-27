@@ -21,6 +21,24 @@ export interface CharacterTemplateDefinition {
 
 export const CHARACTER_TEMPLATES: CharacterTemplateDefinition[] = [
   {
+    id: "ansecedi",
+    modelId: "ansecedi",
+    name: "Ansecedi · Panda Streetwear Full Body",
+    subtitle: "Modelo panda urbano cuerpo completo 11 capas · Gorra \"A\" desmontable",
+    category: "fullbody",
+    badge: "1530 × 2720 · 11 capas",
+    assetSummary: "Gorra snapback \"A\" desmontable · Hoodie negro y esmeralda · Brazos animados · Lip-Sync A/O",
+    combinationsLabel: "Rig 2.5D completo + colores WebGL en vivo",
+    description:
+      "Modelo exclusivo de Ansecedi: panda antropomórfico streetwear de cuerpo completo con gorra snapback bordada con la letra A (desmontable), hoodie negro y verde esmeralda, brazos articulados en hombros, parpadeo y lip-sync A/O.",
+    canvas: { width: 1530, height: 2720 },
+    layerCount: 11,
+    accentColor: "#10b981",
+    previewUrl: "/models/ansecedi/preview.png",
+    basePath: "/models/ansecedi",
+    load: () => loadBuiltInModel("ansecedi"),
+  },
+  {
     id: "raven",
     modelId: "raven",
     name: "Raven · Mago Arcano Full Body",

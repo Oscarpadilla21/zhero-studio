@@ -9,6 +9,7 @@ export interface BuiltInModel {
 }
 
 export const BUILT_IN_MODELS: BuiltInModel[] = [
+  { id: "ansecedi", label: "Ansecedi (Panda Streetwear Full Body · 11 capas + Gorra A)", basePath: "/models/ansecedi" },
   { id: "raven", label: "Raven (Mago Arcano Full Body · 15 capas + Bastón)", basePath: "/models/raven" },
   { id: "base_anime_female", label: "Base Anime Femenina (Color Piel · 15 capas)", basePath: "/models/base_anime_female" },
   { id: "base_anime_male", label: "Base Anime Masculina (Color Piel · 15 capas)", basePath: "/models/base_anime_male" },
@@ -27,7 +28,7 @@ export function getAllowedModelsForUser(allowedModels?: string[], role?: string)
   return filtered.length > 0 ? filtered : [BUILT_IN_MODELS[0]];
 }
 
-const ASSET_CACHE_VER = "v9";
+const ASSET_CACHE_VER = "v10";
 
 export async function loadBuiltInModel(modelId: string): Promise<RigProject> {
   const entry = BUILT_IN_MODELS.find((m) => m.id === modelId) || BUILT_IN_MODELS[0];
