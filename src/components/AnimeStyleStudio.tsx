@@ -21,12 +21,12 @@ import {
   RigProject,
 } from "../types/rig";
 import {
-  ANIME_COLOR_GROUPS,
   NEUTRAL_COLOR_TUNING,
   STYLE_THEME_LABELS,
   countCatalogAssets,
   estimateTotalCombinations,
   formatComboCount,
+  getColorGroupsForProject,
 } from "../engine/animeAssetCatalog";
 
 interface AnimeStyleStudioProps {
@@ -123,11 +123,17 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
     });
   }, [project.assetVariants, resolvedSection, search, themeFilter]);
 
+  const colorGroups = useMemo(() => getColorGroupsForProject(project), [project]);
+
+  const resolvedColorGroup: ColorGroupKey = colorGroups.some((g) => g.key === activeColorGroup)
+    ? activeColorGroup
+    : (colorGroups.find((g) => g.key === "outfit")?.key ?? colorGroups[0]?.key ?? "outfit");
+
   const currentColorGroupDef =
-    ANIME_COLOR_GROUPS.find((g) => g.key === activeColorGroup) ?? ANIME_COLOR_GROUPS[0];
+    colorGroups.find((g) => g.key === resolvedColorGroup) ?? colorGroups[0];
 
   const currentLayerSample = useMemo(
-    () => project.layers.find((l) => currentColorGroupDef.layerMatcher(l.id)),
+    () => (currentColorGroupDef ? project.layers.find((l) => currentColorGroupDef.layerMatcher(l.id)) : undefined),
     [project.layers, currentColorGroupDef]
   );
 
@@ -149,11 +155,11 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
         }
       }
     }
-    // Also pick a harmonious random anime color palette for hair & outfit
-    const hairGroup = ANIME_COLOR_GROUPS.find((g) => g.key === "hair");
-    if (hairGroup) {
-      const p = hairGroup.palettes[Math.floor(Math.random() * hairGroup.palettes.length)];
-      onApplyColorTuning("hair", p.tuning);
+    // Also pick a harmonious random anime color palette for the primary color group
+    const primaryGroup = colorGroups.find((g) => g.key === "outfit") ?? colorGroups[0];
+    if (primaryGroup) {
+      const p = primaryGroup.palettes[Math.floor(Math.random() * primaryGroup.palettes.length)];
+      onApplyColorTuning(primaryGroup.key, p.tuning);
     }
   };
 
@@ -362,13 +368,13 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
 
           {/* Target Layer Group Selector */}
           <div className="grid grid-cols-3 gap-1">
-            {ANIME_COLOR_GROUPS.map((g) => (
+            {colorGroups.map((g) => (
               <button
                 key={g.key}
                 type="button"
                 onClick={() => setActiveColorGroup(g.key)}
                 className={`py-1.5 px-1.5 rounded-lg text-[10px] font-medium transition cursor-pointer truncate ${
-                  activeColorGroup === g.key
+                  resolvedColorGroup === g.key
                     ? "bg-fuchsia-500 text-zinc-950 font-semibold"
                     : "bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800"
                 }`}
@@ -379,6 +385,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
           </div>
 
           {/* 1-Click Anime Color Palettes */}
+          {currentColorGroupDef && (
           <div className="space-y-1.5">
             <span className="text-[10px] text-zinc-400 uppercase tracking-wider">
               Paletas Anime ({currentColorGroupDef.palettes.length})
@@ -388,7 +395,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
                 <button
                   key={pal.id}
                   type="button"
-                  onClick={() => onApplyColorTuning(activeColorGroup, pal.tuning)}
+                  onClick={() => onApplyColorTuning(resolvedColorGroup, pal.tuning)}
                   title={pal.label}
                   className="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-fuchsia-500/60 transition cursor-pointer"
                 >
@@ -403,6 +410,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
               ))}
             </div>
           </div>
+          )}
 
           {/* Fine HSL Sliders */}
           <div className="space-y-2.5 pt-2 border-t border-zinc-800/80">
@@ -418,7 +426,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
                 step={1}
                 value={currentTuning.hueShift}
                 onChange={(e) =>
-                  onApplyColorTuning(activeColorGroup, {
+                  onApplyColorTuning(resolvedColorGroup, {
                     ...currentTuning,
                     hueShift: Number(e.target.value),
                   })
@@ -441,7 +449,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
                 step={0.02}
                 value={currentTuning.saturation}
                 onChange={(e) =>
-                  onApplyColorTuning(activeColorGroup, {
+                  onApplyColorTuning(resolvedColorGroup, {
                     ...currentTuning,
                     saturation: Number(e.target.value),
                   })
@@ -464,7 +472,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
                 step={0.02}
                 value={currentTuning.brightness}
                 onChange={(e) =>
-                  onApplyColorTuning(activeColorGroup, {
+                  onApplyColorTuning(resolvedColorGroup, {
                     ...currentTuning,
                     brightness: Number(e.target.value),
                   })
@@ -475,7 +483,7 @@ export const AnimeStyleStudio: React.FC<AnimeStyleStudioProps> = ({
 
             <button
               type="button"
-              onClick={() => onApplyColorTuning(activeColorGroup, NEUTRAL_COLOR_TUNING)}
+              onClick={() => onApplyColorTuning(resolvedColorGroup, NEUTRAL_COLOR_TUNING)}
               className="w-full py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 transition cursor-pointer"
             >
               Restaurar color de {currentColorGroupDef.label}

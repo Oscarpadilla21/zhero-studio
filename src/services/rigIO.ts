@@ -28,7 +28,7 @@ export function getAllowedModelsForUser(allowedModels?: string[], role?: string)
   return filtered.length > 0 ? filtered : [BUILT_IN_MODELS[0]];
 }
 
-const ASSET_CACHE_VER = "v10";
+const ASSET_CACHE_VER = "v11";
 
 export async function loadBuiltInModel(modelId: string): Promise<RigProject> {
   const entry = BUILT_IN_MODELS.find((m) => m.id === modelId) || BUILT_IN_MODELS[0];

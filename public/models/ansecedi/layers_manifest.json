@@ -210,19 +210,65 @@
         "theme": "streetwear",
         "pack": "Ansecedi Full Body",
         "overrides": {
-          "body_torso": "layers/02_body_torso.png"
+          "body_torso": "layers/02_body_torso.png",
+          "arm_left": "layers/02b_arm_left.png",
+          "arm_right": "layers/02c_arm_right.png"
+        }
+      },
+      {
+        "id": "bomber_techwear_cyber",
+        "label": "Bomber Techwear Cyber",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Ansecedi Full Body",
+        "overrides": {
+          "body_torso": "variants/outfit_techwear_torso.png",
+          "arm_left": "variants/outfit_techwear_arm_left.png",
+          "arm_right": "variants/outfit_techwear_arm_right.png"
+        }
+      },
+      {
+        "id": "varsity_street_red",
+        "label": "Varsity Streetwear \"A\" Rojo",
+        "swatch": "#dc2626",
+        "theme": "streetwear",
+        "pack": "Ansecedi Full Body",
+        "overrides": {
+          "body_torso": "variants/outfit_varsity_torso.png",
+          "arm_left": "variants/outfit_varsity_arm_left.png",
+          "arm_right": "variants/outfit_varsity_arm_right.png"
         }
       }
     ],
     "accessory": [
       {
         "id": "cap_snapback_a",
-        "label": "Gorra Snapback \"A\" (Esmeralda)",
+        "label": "Gorra \"A\" Esmeralda",
         "swatch": "#10b981",
         "theme": "streetwear",
         "pack": "Ansecedi Full Body",
         "overrides": {
           "accessory": "layers/11_accessory.png"
+        }
+      },
+      {
+        "id": "cap_cyber_cyan",
+        "label": "Gorra \"A\" Cian Cyber",
+        "swatch": "#06b6d4",
+        "theme": "cyber",
+        "pack": "Ansecedi Full Body",
+        "overrides": {
+          "accessory": "variants/cap_cyber_cyan.png"
+        }
+      },
+      {
+        "id": "cap_varsity_red",
+        "label": "Gorra \"A\" Carmesí",
+        "swatch": "#dc2626",
+        "theme": "streetwear",
+        "pack": "Ansecedi Full Body",
+        "overrides": {
+          "accessory": "variants/cap_varsity_red.png"
         }
       },
       {

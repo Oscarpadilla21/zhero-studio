@@ -322,7 +322,16 @@ export const App: React.FC = () => {
           [category]: variantId,
         },
         layers: prev.layers.map((l) =>
-          chosen.overrides[l.id] ? { ...l, imageUrl: chosen.overrides[l.id] } : l
+          chosen.overrides[l.id]
+            ? {
+                ...l,
+                imageUrl: chosen.overrides[l.id],
+                hueShift: 0,
+                saturation: 1,
+                brightness: 1,
+                multiplyColor: "#ffffff",
+              }
+            : l
         ),
       };
     });

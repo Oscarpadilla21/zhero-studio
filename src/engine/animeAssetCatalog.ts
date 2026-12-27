@@ -123,7 +123,7 @@ export const ANIME_COLOR_GROUPS: ColorGroupDefinition[] = [
   {
     key: "skin",
     label: "Tono de Piel",
-    layerMatcher: (id) => /(head_base|body_skin|body_torso)/i.test(id),
+    layerMatcher: (id) => /(head_base|body_skin)/i.test(id),
     palettes: [
       { id: "orig", label: "Original", swatch: "#ffe4d6", tuning: { hueShift: 0, saturation: 1, brightness: 1, multiplyColor: "#ffffff" } },
       { id: "porcelain", label: "Porcelana", swatch: "#fff1eb", tuning: { hueShift: -2, saturation: 0.85, brightness: 1.06, multiplyColor: "#fff9f7" } },
@@ -253,6 +253,86 @@ export function applyColorTuningToLayers(
       multiplyColor: tuning.multiplyColor ?? layer.multiplyColor,
     };
   });
+}
+
+function wrapHueDelta(targetHue: number, baseHue: number): number {
+  return ((targetHue - baseHue + 540) % 360) - 180;
+}
+
+function buildHueCalibratedPalettes(baseHue: number): AnimeColorSwatch[] {
+  const targets: Array<{ id: string; label: string; swatch: string; hue: number; sat?: number; bri?: number }> = [
+    { id: "emerald", label: "Esmeralda", swatch: "#10b981", hue: 152, sat: 1.15, bri: 1.02 },
+    { id: "cyan", label: "Cian Neón", swatch: "#06b6d4", hue: 188, sat: 1.25, bri: 1.05 },
+    { id: "cobalt", label: "Azul Zafiro", swatch: "#2563eb", hue: 222, sat: 1.28, bri: 1.04 },
+    { id: "violet", label: "Violeta Cyber", swatch: "#8b5cf6", hue: 268, sat: 1.25, bri: 1.04 },
+    { id: "pink", label: "Rosa Neón", swatch: "#ec4899", hue: 326, sat: 1.25, bri: 1.05 },
+    { id: "crimson", label: "Rojo Carmesí", swatch: "#dc2626", hue: 356, sat: 1.3, bri: 1.02 },
+    { id: "orange", label: "Naranja Fuego", swatch: "#f97316", hue: 24, sat: 1.28, bri: 1.06 },
+    { id: "gold", label: "Dorado Solar", swatch: "#f59e0b", hue: 44, sat: 1.25, bri: 1.08 },
+  ];
+  return [
+    { id: "orig", label: "Original", swatch: "#e4e4e7", tuning: { hueShift: 0, saturation: 1, brightness: 1, multiplyColor: "#ffffff" } },
+    ...targets.map((t) => ({
+      id: t.id,
+      label: t.label,
+      swatch: t.swatch,
+      tuning: {
+        hueShift: Math.round(wrapHueDelta(t.hue, baseHue)),
+        saturation: t.sat ?? 1.2,
+        brightness: t.bri ?? 1.04,
+        multiplyColor: "#ffffff",
+      },
+    })),
+    { id: "mono_dark", label: "Obsidiana", swatch: "#27272a", tuning: { hueShift: 0, saturation: 0.08, brightness: 0.78, multiplyColor: "#ffffff" } },
+    { id: "mono_ice", label: "Blanco Hielo", swatch: "#f4f4f5", tuning: { hueShift: 0, saturation: 0.06, brightness: 1.18, multiplyColor: "#ffffff" } },
+  ];
+}
+
+/**
+ * Returns only the color groups applicable to the active project's layers,
+ * with Hue-calibrated palettes for models whose base accent color is non-violet (e.g. Ansecedi).
+ */
+export function getColorGroupsForProject(project: RigProject): ColorGroupDefinition[] {
+  const isAnsecedi = /ansecedi/i.test(project.name);
+  const activeOutfit = project.activeVariants?.outfit ?? "";
+  const activeAcc = project.activeVariants?.accessory ?? "";
+
+  const ansecediOutfitHue =
+    activeOutfit.includes("techwear") ? 188 : activeOutfit.includes("varsity") ? 355 : 152;
+  const ansecediCapHue =
+    activeAcc.includes("cyan") ? 185 : activeAcc.includes("red") ? 355 : 152;
+
+  return ANIME_COLOR_GROUPS
+    .filter((g) => project.layers.some((l) => g.layerMatcher(l.id)))
+    .map((g) => {
+      if (!isAnsecedi) return g;
+      if (g.key === "outfit") {
+        return { ...g, label: "Ropa / Hoodie", palettes: buildHueCalibratedPalettes(ansecediOutfitHue) };
+      }
+      if (g.key === "eyes") {
+        return { ...g, label: "Ojos", palettes: buildHueCalibratedPalettes(148) };
+      }
+      if (g.key === "accessory") {
+        return { ...g, label: "Gorra \"A\"", palettes: buildHueCalibratedPalettes(ansecediCapHue) };
+      }
+      if (g.key === "hair") {
+        return { ...g, label: "Cejas" };
+      }
+      if (g.key === "skin") {
+        return {
+          ...g,
+          label: "Pelaje",
+          palettes: [
+            { id: "orig", label: "Panda Blanco", swatch: "#ffffff", tuning: { hueShift: 0, saturation: 1, brightness: 1, multiplyColor: "#ffffff" } },
+            { id: "cream", label: "Crema Suave", swatch: "#fef3c7", tuning: { hueShift: 0, saturation: 1.05, brightness: 1.0, multiplyColor: "#fff7e6" } },
+            { id: "red_panda", label: "Panda Rojo", swatch: "#ea580c", tuning: { hueShift: 0, saturation: 1.25, brightness: 0.96, multiplyColor: "#ffcfb3" } },
+            { id: "silver", label: "Plata Lunar", swatch: "#cbd5e1", tuning: { hueShift: 0, saturation: 0.8, brightness: 0.95, multiplyColor: "#e2e8f0" } },
+            { id: "shadow", label: "Sombra", swatch: "#64748b", tuning: { hueShift: 0, saturation: 0.7, brightness: 0.82, multiplyColor: "#cbd5e1" } },
+          ],
+        };
+      }
+      return g;
+    });
 }
 
 export function extractColorTuningFromLayers(
